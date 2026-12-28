@@ -1,0 +1,10 @@
+{
+  "description": "Explore Vivien Pain’s full-stack development projects, technical skills, and experience, and connect about opportunities or collaborations.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
