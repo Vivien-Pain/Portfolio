@@ -111,14 +111,16 @@ export default function ProjectDetail() {
         <Link className="case-back" to="/#projets">
           <ArrowIcon direction="left" /> Retour aux projets
         </Link>
-        <a
-          className="case-github"
-          href={project.github}
-          rel="noreferrer"
-          target="_blank"
-        >
-          <GithubIcon /> Voir le code
-        </a>
+        {project.github && (
+          <a
+            className="case-github"
+            href={project.github}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <GithubIcon /> Voir le code
+          </a>
+        )}
       </header>
 
       <main>
@@ -126,7 +128,11 @@ export default function ProjectDetail() {
           <div className="case-hero-top">
             <p className="eyebrow">{project.category}</p>
             <span className={`context-badge context-badge--${project.context}`}>
-              {project.context === "personnel" ? "Personnel" : "Universitaire"}
+              {project.context === "personnel"
+                ? "Personnel"
+                : project.context === "stage"
+                  ? "Stage"
+                  : "Universitaire"}
             </span>
             {project.role && (
               <span className="context-badge">{project.role}</span>
@@ -142,31 +148,35 @@ export default function ProjectDetail() {
                   <span key={tag}>{tag}</span>
                 ))}
               </div>
-              <div className="modal-actions">
-                <a
-                  className="button button--primary"
-                  href={project.github}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <GithubIcon /> Dépôt GitHub
-                </a>
-                {(project.demoUrl || project.homepage) && (
-                  <a
-                    className="button button--outline"
-                    href={project.demoUrl || project.homepage}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    Démo live <ArrowIcon />
-                  </a>
-                )}
-              </div>
+              {(project.github || project.demoUrl || project.homepage) && (
+                <div className="modal-actions">
+                  {project.github && (
+                    <a
+                      className="button button--primary"
+                      href={project.github}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <GithubIcon /> Dépôt GitHub
+                    </a>
+                  )}
+                  {(project.demoUrl || project.homepage) && (
+                    <a
+                      className="button button--outline"
+                      href={project.demoUrl || project.homepage}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      Démo live <ArrowIcon />
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </section>
 
-        {!hasVideo && project.coverImage && !isUnityTowerDefense && (
+        {!hasVideo && (project.heroImage || project.coverImage) && !isUnityTowerDefense && (
           <section className="case-section">
             <div className="project-video-wrap">
               <img
@@ -174,11 +184,11 @@ export default function ProjectDetail() {
                 className="cursor-zoom-in"
                 onClick={() =>
                   setLightboxImage({
-                    src: project.coverImage!,
+                    src: (project.heroImage || project.coverImage)!,
                     alt: `Aperçu de ${project.displayName}`,
                   })
                 }
-                src={project.coverImage}
+                src={project.heroImage || project.coverImage}
                 style={{
                   width: "100%",
                   maxHeight: "32rem",

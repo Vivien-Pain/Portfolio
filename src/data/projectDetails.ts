@@ -390,4 +390,26 @@ export const PROJECT_FEATURES: Record<string, FeatureCard[]> = {
       text: 'Recalcul instantané des pourcentages (Comprendre, Concevoir, Exprimer, Développer, Entreprendre), du taux global et journalisation horodatée dans SYSTEM LOGS.',
     },
   ],
+  totalenergieslemans: [
+    {
+      number: '01',
+      title: 'Architecture full-JS temps réel (Master / Slave)',
+      text: "Conception complète de l'application sous Vue.js, Node.js / Express et MariaDB, articulée autour d'un serveur central (serverMaster) et de 4 serveurs locaux (serverSlave sur Raspberry Pi) synchronisés en continu via WebSockets pour l'affichage client et le pilotage animateur.",
+    },
+    {
+      number: '02',
+      title: 'Interfaçage matériel, calibration & immersion',
+      text: "Développement de la logique logicielle embarquée autour du matériel déjà assemblé : lecture analogique du potentiomètre de la gâchette (ADS1115), conversion en paliers de débit (0% à 100%), calibration par pistolet, pilotage du vibreur haptique et d'un ruban LED proportionnel à l'objectif de la manche.",
+    },
+    {
+      number: '03',
+      title: 'Gameplay multijoueur, bonus & scoring équitable',
+      text: "Gestion des parties à 4 joueurs simultanés : objectif de litres aléatoire, arrêt immédiat en cas de relâchement de la gâchette, sélection de cartes bonus (boost de débit, droit à l'erreur/ralentissement…), calcul de score pondéré et génération automatique du Top 10 journalier.",
+    },
+    {
+      number: '04',
+      title: 'Back-office animateur & acquisition de données',
+      text: "Interface d'administration complète en temps réel : lancement/arrêt des sessions, édition des pseudos en direct, paramétrage de la fourchette de litres et du barème de points, formulaire à champs dynamiques et export CSV / XLSX pour la carte fidélité Club TotalEnergies.",
+    },
+  ],
 }

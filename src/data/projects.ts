@@ -1,5 +1,5 @@
 export type ProjectCategory = "FULL-STACK & SAAS" | "3D & INTERACTION" | "UI & WEB"
-export type ProjectContext = "personnel" | "universitaire"
+export type ProjectContext = "personnel" | "universitaire" | "stage"
 export type ProjectVisualType = "dashboard" | "realtime" | "commerce" | "tree" | "aurado" | "map" | "unity" | "attendance" | "saasbat" | "civic" | "burger" | "css"
 
 export interface Project {
@@ -11,7 +11,7 @@ export interface Project {
   context: ProjectContext
   description: string
   tags: string[]
-  github: string
+  github?: string
   demoUrl?: string
   homepage?: string
   language?: string
@@ -21,6 +21,7 @@ export interface Project {
   videos?: { label: string; url: string }[]
   modelUrl?: string
   coverImage?: string
+  heroImage?: string
   role?: string
   year?: string
   gallery?: Array<{ src: string, alt: string }>
@@ -58,7 +59,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     visual: "dashboard",
     route: "/projets/drivpilot",
     role: "SaaS de gestion pour auto-école (En cours)",
-    coverImage: "/assets/fond/DrivPilot.png",
+    coverImage: "/assets/fond/DrivPilot.jpeg",
     videos: [
       { label: "Espace Gérant", url: "/assets/video/DrivPilot-gerant.mp4" },
       { label: "Espace Élève", url: "/assets/video/DrivPilot-eleve.mp4" },
@@ -118,7 +119,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     visual: "civic",
     role: "SAÉ 501 — Portail Vie Associative (Ville de Feytiat)",
     route: "/projets/feytasso",
-    coverImage: "/assets/fond/feytAsso.png",
+    coverImage: "/assets/fond/feytAsso.jpeg",
     videos: [
       {
         label: "Interface Client",
@@ -187,7 +188,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     visual: "saasbat",
     route: "/projets/saasbat",
     role: "SaaS de gestion de chantiers & devis BTP · MVP en cours",
-    coverImage: "/assets/fond/SaasBat.png",
+    coverImage: "/assets/fond/SaasBat.jpeg",
     videoUrl: "/assets/video/SaasBat.mp4",
     gallery: [
       {
@@ -221,7 +222,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     github: "https://github.com/Vivien-Pain/Gestion-Absence",
     route: "/projets/gestion-absence",
     visual: "attendance",
-    coverImage: "/assets/fond/Gestion-absence.png",
+    coverImage: "/assets/fond/Gestion-absence.jpeg",
     videoUrl: "/assets/video/Gestion-absence.mp4",
     gallery: [
       {
@@ -259,7 +260,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     github: "https://github.com/Vivien-Pain/Aurado",
     visual: "aurado",
     route: "/projets/aurado",
-    coverImage: "/assets/fond/Aurado.png",
+    coverImage: "/assets/fond/Aurado.jpeg",
     videoUrl: "/assets/video/Aurado.mp4",
     gallery: [
       {
@@ -298,7 +299,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     route: "/projets/hermes-tunnel-d-achat",
     visual: "commerce",
     role: "SAÉ 301 — Intégrer/Développer des parcours utilisateurs",
-    coverImage: "/assets/fond/Hermes.png",
+    coverImage: "/assets/fond/Hermes.jpeg",
     videoUrl: "/assets/video/Hermes.mp4",
     gallery: [
       {
@@ -339,7 +340,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     tags: ["HTML5", "CSS3", "JavaScript", "PHP", "SQL", "Architecture MVC", "SEO"],
     github: "https://github.com/Vivien-Pain/Site_de_Streaming",
     visual: "civic",
-    coverImage: "/assets/fond/Site_Streaming.png",
+    coverImage: "/assets/fond/Site_Streaming.jpeg",
     route: "/projets/site-de-streaming",
     videoUrl: "/assets/video/Site_Streaming.mp4",
     gallery: [
@@ -362,7 +363,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     github: "https://github.com/Vivien-Pain/Tower-defense-unity",
     visual: "unity",
     route: "/projets/tower-defense-unity",
-    coverImage: "/assets/models/unity/Tapis.jpeg",
+    coverImage: "/assets/fond/unity.jpeg",
   },
   {
     id: "makeburgervr",
@@ -380,7 +381,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     route: "/projets/makeburger-vr",
     videoUrl: "/assets/video/makeburger-vr.mp4",
     modelUrl: "/assets/models/makeburger-vr.glb",
-    coverImage: "/assets/fond/makeBurger.png",
+    coverImage: "/assets/fond/makeBurger.jpeg",
     gallery: [
       {
         src: "/assets/gallery/burger_final.jpeg",
@@ -446,7 +447,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     demoUrl: "https://vivien-pain.github.io/Map_Lycee/",
     route: "/projets/map-lycee",
     videoUrl: "/assets/video/map-lycee.mp4",
-    coverImage: "/assets/fond/mapLycee.jpg",
+    coverImage: "/assets/fond/mapLycee.jpeg",
     visual: "map",
     gallery: [
       {
@@ -475,7 +476,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     tags: ["HTML5", "CSS3", "JavaScript", "CSS Houdini"],
     github: "https://github.com/Vivien-Pain/feature-CSS",
     homepage: "https://vivien-pain.github.io/feature-CSS/",
-    coverImage: "/assets/fond/featureCSS.png",
+    coverImage: "/assets/fond/featureCSS.jpeg",
     route: "/projets/feature-css",
     visual: "css",
     videoUrl: "/assets/video/Feature-CSS.mp4",
@@ -514,7 +515,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     tags: ["HTML5", "CSS3", "JavaScript", "GSAP", "SVG", "Figma"],
     github: "https://github.com/Vivien-Pain/TreeSkill",
     homepage: "https://vivien-pain.github.io/TreeSkill/",
-    coverImage: "/assets/fond/treeSkill.png",
+    coverImage: "/assets/fond/treeSkill.jpeg",
     videoUrl: "/assets/video/treeskill.mp4",
     route: "/projets/treeskill",
     gallery: [
@@ -544,6 +545,42 @@ export const FALLBACK_PROJECTS: Project[] = [
       },
     ],
     visual: "tree",
+  },
+  {
+    id: "totalenergieslemans",
+    index: "14",
+    title: "Jok'Race — TotalEnergies (24 Heures du Mans)",
+    displayName: "Jok'Race — 24 Heures du Mans",
+    category: "FULL-STACK & SAAS",
+    context: "stage",
+    role: "Stage chez Boréal Business (Bourges) — TotalEnergies",
+    year: "Avril – mai 2026",
+    description:
+      "Développement complet (software et hardware) d'une animation interactive commandée par TotalEnergies pour l'édition 2026 des 24 Heures du Mans, réalisée en stage chez Boréal Business pour l'agence Jok'Race. Quatre bornes équipées d'écrans tactiles, de vrais pistolets à essence instrumentés et de rubans LED permettent à 4 joueurs d'atteindre un objectif de litres le plus vite et le plus précisément possible sans relâcher la gâchette, avec des cartes bonus et un classement journalier en temps réel.",
+    tags: [
+      "Vue.js",
+      "Node.js",
+      "Express.js",
+      "WebSockets",
+      "MariaDB",
+      "Raspberry Pi",
+      "GPIO / ADS1115",
+      "LED",
+    ],
+    visual: "realtime",
+    route: "/projets/totalenergies-lemans",
+    coverImage: "/assets/fond/total-energies-lemans.jpeg",
+    heroImage: "/assets/gallery/lemans-bornes.jpeg",
+    gallery: [
+      {
+        src: "/assets/gallery/lemans-pistolet.jpg",
+        alt: "Pistolet de ravitaillement instrumenté du jeu TotalEnergies",
+      },
+      {
+        src: "/assets/gallery/lemans-stand.jpg",
+        alt: "Stand TotalEnergies aux 24 Heures du Mans 2026",
+      },
+    ],
   },
 ]
 
