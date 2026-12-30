@@ -1,4 +1,4 @@
-import { LightboxImage } from './ImageLightbox'
+import { LightboxImage } from '@/components/ui/ImageLightbox'
 
 interface ProjectGalleryProps {
   sectionNumber: string

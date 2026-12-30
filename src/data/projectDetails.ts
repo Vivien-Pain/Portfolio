@@ -1,4 +1,4 @@
-import { ModelItem, StackedLayer } from '../components/ModelViewer3D'
+import { ModelItem, StackedLayer } from '@/components/projects/ModelViewer3D'
 
 export interface FeatureCard {
   number: string

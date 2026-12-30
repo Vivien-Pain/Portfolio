@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react'
-import { ArrowIcon, BrandLogo } from './Icons'
+import { ArrowIcon, BrandLogo } from '@/components/ui/Icons'
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 

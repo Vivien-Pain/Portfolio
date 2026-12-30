@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowIcon, BrandLogo, LinkButton } from './Icons'
+import { ArrowIcon, BrandLogo, LinkButton } from '@/components/ui/Icons'
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)

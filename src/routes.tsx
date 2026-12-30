@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router'
-import Home from '../App'
-import ProjectDetail from '../pages/ProjectDetail'
+import Home from '@/pages/HomePage'
+import ProjectDetail from '@/pages/ProjectDetailPage'
 
 export const router = createBrowserRouter([
   { path: '/', Component: Home },

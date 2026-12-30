@@ -6,10 +6,9 @@ import {
   normalizeSlug,
   Project,
   ProjectCategory,
-} from '../data/projects'
-import { ArrowIcon, GithubIcon } from './Icons'
-import { ProjectModal } from './ProjectModal'
-import { ProjectVisual } from './ProjectVisual'
+} from '@/data/projects'
+import { ArrowIcon, GithubIcon } from '@/components/ui/Icons'
+import { ProjectVisual } from '@/components/projects/ProjectVisual'
 
 type FilterOption = 'TOUS' | ProjectCategory
 type ViewMode = 'grid' | 'list'
@@ -23,7 +22,6 @@ export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('TOUS')
   const [viewMode, setViewMode] = useState<ViewMode>('grid')
   const [showAll, setShowAll] = useState(false)
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
   useEffect(() => {
     let active = true
@@ -63,9 +61,7 @@ export function ProjectsSection() {
   const handleCardClick = (project: Project) => {
     if (project.route) {
       navigate(project.route)
-      return
     }
-    setSelectedProject(project)
   }
 
   return (
@@ -261,7 +257,6 @@ export function ProjectsSection() {
         </div>
       )}
 
-      <ProjectModal onClose={() => setSelectedProject(null)} project={selectedProject} />
     </section>
   )
 }

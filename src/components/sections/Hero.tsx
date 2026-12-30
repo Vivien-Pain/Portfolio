@@ -1,4 +1,4 @@
-import { ArrowIcon, LinkButton } from './Icons'
+import { ArrowIcon, LinkButton } from '@/components/ui/Icons'
 
 export function Hero() {
   return (

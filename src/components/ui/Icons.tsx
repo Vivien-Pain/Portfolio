@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { techIcons } from '../data/skills'
+import { techIcons } from '@/data/skills'
 
 export function BrandLogo({ className = '' }: { className?: string }) {
   return (

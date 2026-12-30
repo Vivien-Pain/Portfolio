@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { journeyTracks } from '../data/experience'
-import { JourneyIcon } from './Icons'
+import { journeyTracks } from '@/data/experience'
+import { JourneyIcon } from '@/components/ui/Icons'
 
 export function TimelineSection() {
   const [activeJourney, setActiveJourney] = useState<keyof typeof journeyTracks>('pro')

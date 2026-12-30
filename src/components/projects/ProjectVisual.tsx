@@ -1,5 +1,5 @@
-import { ProjectVisualType } from '../data/projects'
-import { ArrowIcon } from './Icons'
+import { ProjectVisualType } from '@/data/projects'
+import { ArrowIcon } from '@/components/ui/Icons'
 
 export function ProjectVisual({
   type,

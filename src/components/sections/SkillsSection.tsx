@@ -1,5 +1,5 @@
-import { skillGroups } from '../data/skills'
-import { SkillIcon, TechMark } from './Icons'
+import { skillGroups } from '@/data/skills'
+import { SkillIcon, TechMark } from '@/components/ui/Icons'
 
 export function SkillsSection() {
   return (

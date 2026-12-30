@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
-import { ArrowIcon, BrandLogo, GithubIcon } from "../components/Icons"
-import { ImageLightbox, LightboxImage } from "../components/ImageLightbox"
-import { ModelViewer3D } from "../components/ModelViewer3D"
-import { ProjectGallery } from "../components/ProjectGallery"
-import { ProjectVideo } from "../components/ProjectVideo"
+import { ArrowIcon, BrandLogo, GithubIcon } from "@/components/ui/Icons"
+import { ImageLightbox, LightboxImage } from "@/components/ui/ImageLightbox"
+import { ModelViewer3D } from "@/components/projects/ModelViewer3D"
+import { ProjectGallery } from "@/components/projects/ProjectGallery"
+import { ProjectVideo } from "@/components/projects/ProjectVideo"
 import {
   MAKE_BURGER_LAYERS,
   PROJECT_FEATURES,
