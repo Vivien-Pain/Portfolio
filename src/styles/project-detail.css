@@ -1138,7 +1138,11 @@
     border-bottom: 1px solid var(--taupe);
     border-right: 0;
     min-height: 0;
-    padding: 1.1rem 0;
+    padding: 1rem 1.25rem;
+  }
+
+  .case-facts>div:last-child {
+    border-bottom: 0;
   }
 
   .case-visual-wrap {
@@ -1191,9 +1195,9 @@
   }
 
   .case-feature {
-    border-right: 0;
+    border-right: 1px solid var(--taupe);
     min-height: auto;
-    padding: 1.5rem 0 2rem;
+    padding: 1.4rem 1.35rem;
   }
 
   .case-icon {

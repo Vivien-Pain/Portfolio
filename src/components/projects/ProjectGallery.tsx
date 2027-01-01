@@ -99,7 +99,7 @@ export function ProjectGallery({
                   isMobileProject
                     ? isAuradoDb
                       ? 'flex items-center justify-center bg-neutral-950 p-2 aspect-[21/9]'
-                      : 'flex flex-1 items-center justify-center bg-neutral-100/50 p-4'
+                      : 'flex flex-1 items-center justify-center bg-neutral-100/50 p-2 sm:p-4'
                     : isHero && count >= 5
                       ? `flex-1 min-h-[280px] ${projectId === 'treeskill' ? 'bg-black' : 'bg-[var(--paper)]'}`
                       : 'aspect-[16/10] w-full'
@@ -119,12 +119,12 @@ export function ProjectGallery({
                   }`}
                 />
 
-                {/* Overlay au survol */}
-                <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/60 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                {/* Overlay au survol (toujours visible sur mobile) */}
+                <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/60 via-transparent to-transparent p-3 sm:p-4 opacity-100 md:opacity-0 transition-opacity duration-300 md:group-hover:opacity-100">
                   <span className="line-clamp-1 text-xs font-medium text-white">
                     {item.alt}
                   </span>
-                  <span className="shrink-0 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-neutral-900">
+                  <span className="shrink-0 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-neutral-900 shadow-sm">
                     Agrandir
                   </span>
                 </div>

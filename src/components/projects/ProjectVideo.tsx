@@ -50,11 +50,14 @@ export function ProjectVideo({ src, title, mobile = false }: ProjectVideoProps) 
 
   const toggleFullscreen = () => {
     const el = containerRef.current
-    if (!el) return
+    const video = videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null
+    if (!el && !video) return
     if (document.fullscreenElement) {
       void document.exitFullscreen()
-    } else if (el.requestFullscreen) {
+    } else if (el?.requestFullscreen) {
       void el.requestFullscreen()
+    } else if (video?.webkitEnterFullscreen) {
+      video.webkitEnterFullscreen()
     }
   }
 
@@ -153,7 +156,7 @@ export function ProjectVideo({ src, title, mobile = false }: ProjectVideoProps) 
             />
           </div>
 
-          <span className="project-video-time">{formatTime(duration)}</span>
+          <span className="project-video-time project-video-time--duration">{formatTime(duration)}</span>
 
           <button
             aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
