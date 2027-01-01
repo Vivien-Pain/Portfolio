@@ -12,6 +12,7 @@ interface FormErrors {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const WEB3FORMS_ACCESS_KEY = 'bee665be-a286-4df9-89e4-36c422c2a6d9'
 
 export function ContactSection() {
   const [name, setName] = useState('')
@@ -20,6 +21,7 @@ export function ContactSection() {
   const [message, setMessage] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState<FormStatus>('idle')
+  const [submitError, setSubmitError] = useState('')
 
   const validate = (): FormErrors => {
     const next: FormErrors = {}
@@ -38,10 +40,11 @@ export function ContactSection() {
     return next
   }
 
-  const submitForm = (event: FormEvent<HTMLFormElement>) => {
+  const submitForm = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const validationErrors = validate()
     setErrors(validationErrors)
+    setSubmitError('')
 
     if (Object.keys(validationErrors).length > 0) {
       setStatus('error')
@@ -49,9 +52,41 @@ export function ContactSection() {
     }
 
     setStatus('submitting')
-    window.setTimeout(() => {
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: name.trim(),
+          email: email.trim(),
+          subject: subject.trim(),
+          message: message.trim(),
+          from_name: 'Portfolio Vivien Pain',
+        }),
+      })
+
+      const data = (await response.json()) as { success?: boolean; message?: string }
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Une erreur est survenue lors de l'envoi.")
+      }
+
       setStatus('success')
-    }, 350)
+      setName('')
+      setEmail('')
+      setSubject('')
+      setMessage('')
+    } catch (error) {
+      setStatus('error')
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Impossible d'envoyer le message pour le moment. Réessayez plus tard."
+      )
+    }
   }
 
   return (
@@ -139,18 +174,18 @@ export function ContactSection() {
             {status === 'submitting'
               ? 'Envoi en cours...'
               : status === 'success'
-                ? 'Message prêt à être envoyé'
+                ? 'Message envoyé'
                 : 'Envoyer le message'}{' '}
             <ArrowIcon direction="right" />
           </button>
           {status === 'success' && (
             <p className="form-status" role="status">
-              Merci — je vous répondrai dans les meilleurs délais.
+              Merci — votre message a bien été envoyé, je vous répondrai dans les meilleurs délais.
             </p>
           )}
           {status === 'error' && (
             <p className="form-status form-status--error" role="alert">
-              Merci de corriger les champs indiqués avant de renvoyer le formulaire.
+              {submitError || 'Merci de corriger les champs indiqués avant de renvoyer le formulaire.'}
             </p>
           )}
         </form>
