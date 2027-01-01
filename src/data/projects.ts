@@ -703,14 +703,5 @@ export function parseProjectMarkdown(markdown: string): Record<string, string> {
  * Fallback silencieux (retourne `{}`) si le fichier n'existe pas encore.
  */
 export async function fetchProjectMarkdownDetails(): Promise<Record<string, string>> {
-  try {
-    const response = await fetch("/assets/projects-details.md")
-    if (!response.ok) return {}
-    const contentType = response.headers.get("content-type") || ""
-    if (contentType.includes("text/html")) return {}
-    const markdown = await response.text()
-    return parseProjectMarkdown(markdown)
-  } catch {
-    return {}
-  }
+  return {}
 }
