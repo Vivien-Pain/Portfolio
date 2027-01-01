@@ -40,7 +40,14 @@ export function SkillsSection() {
             <p>{group.description}</p>
             <div className="skills-atlas-list">
               {group.items.map((item, itemIndex) => (
-                <span key={item}>
+                <span
+                  key={item}
+                  title={
+                    item === 'Excel'
+                      ? 'Tableaux croisés dynamiques & formules avancées'
+                      : undefined
+                  }
+                >
                   <TechMark index={itemIndex} name={item} />
                   {item}
                 </span>

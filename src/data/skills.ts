@@ -13,7 +13,20 @@ export const skillGroups: SkillGroup[] = [
     label: 'Systèmes & données',
     description:
       'Concevoir des API, structurer la logique métier et transformer les données en services fiables.',
-    items: ['PHP', 'Laravel', 'Symfony', 'Python', 'SQL', 'MariaDB', 'Node.js', 'Express.js'],
+    items: [
+      'PHP',
+      'Laravel',
+      'Symfony',
+      'Python',
+      'SQL',
+      'MariaDB',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Pandas',
+      'Apache / Nginx',
+      'Excel',
+    ],
   },
   {
     number: '02',
@@ -21,7 +34,20 @@ export const skillGroups: SkillGroup[] = [
     label: 'Interfaces, motion & 3D',
     description:
       'Créer des interfaces rapides, accessibles et expressives, du composant fonctionnel à l’expérience animée.',
-    items: ['React', 'Vue.js', 'Tailwind CSS', 'Sass', 'Three.js', 'GSAP', 'Motion', 'Unity 6'],
+    items: [
+      'React',
+      'Vue.js',
+      'Tailwind CSS',
+      'Sass',
+      'Three.js',
+      'GSAP',
+      'Motion',
+      'Unity 6',
+      'TypeScript',
+      'Next.js',
+      'Vite',
+      'Accessibilité',
+    ],
   },
   {
     number: '03',
@@ -29,7 +55,16 @@ export const skillGroups: SkillGroup[] = [
     label: 'Qualité & livraison',
     description:
       'Fiabiliser le développement avec des environnements reproductibles, des tests et des outils de contrôle.',
-    items: ['Docker', 'Git', 'Cypress', 'Playwright', 'Postman', 'WebSockets'],
+    items: [
+      'Docker',
+      'Git',
+      'Cypress',
+      'Playwright',
+      'Postman',
+      'WebSockets',
+      'GitHub Actions',
+      'PHPUnit',
+    ],
   },
   {
     number: '04',
@@ -37,7 +72,16 @@ export const skillGroups: SkillGroup[] = [
     label: 'Stratégie & conception',
     description:
       'Relier les besoins utilisateurs, les objectifs produit et les contraintes techniques dans une vision cohérente.',
-    items: ['Agile / Scrum', 'Audit SEO', 'Figma', 'Photoshop', 'Illustrator', 'Trello'],
+    items: [
+      'Agile / Scrum',
+      'Audit SEO',
+      'Figma',
+      'Photoshop',
+      'Illustrator',
+      'Trello',
+      'Design System',
+      'After Effects',
+    ],
   },
   {
     number: '05',
@@ -45,7 +89,8 @@ export const skillGroups: SkillGroup[] = [
     label: 'Augmentation & workflow',
     description:
       'Utiliser l’IA comme un outil d’analyse, de prototypage et d’accélération sans renoncer au regard critique.',
-    items: ['GitHub Copilot', 'Claude', 'Gemini', 'Prompt engineering', 'Agents IA', 'Automatisation'],
+    items: ['GitHub Copilot', 'Claude', 'Gemini', 'Prompt engineering', 'Agents IA', 'Automatisation', 'API OpenAI',
+      'N8n',],
   },
 ]
 
@@ -58,6 +103,8 @@ export const techIcons: Record<string, string> = {
   MariaDB: '/assets/tech/mariadb.svg',
   'Node.js': '/assets/tech/node-clean.png',
   'Express.js': '/assets/tech/express-clean.png',
+  Pandas: '/assets/tech/panda.png',
+  Excel: '/assets/tech/Excel.svg',
   React: '/assets/tech/react.svg',
   'Vue.js': '/assets/tech/vue.svg',
   'Tailwind CSS': '/assets/tech/tailwind.svg',
@@ -76,7 +123,12 @@ export const techIcons: Record<string, string> = {
   Photoshop: '/assets/tech/photoshop.png',
   Illustrator: '/assets/tech/illustrator-clean.png',
   Trello: '/assets/tech/trello.png',
+  'After Effects': '/assets/tech/aftereffect.png',
   'GitHub Copilot': '/assets/tech/copilot.png',
   Claude: '/assets/tech/claude.png',
   Gemini: '/assets/tech/gemini.png',
+  TypeScript: '/assets/tech/Typescript.webp',
+  Vite: '/assets/tech/vite.png',
+  'API OpenAI': '/assets/tech/chatgpt.webp',
+  N8n: '/assets/tech/n8n.webp',
 }

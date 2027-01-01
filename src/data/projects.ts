@@ -13,6 +13,7 @@ export interface Project {
   tags: string[]
   github?: string
   demoUrl?: string
+  figmaUrl?: string
   homepage?: string
   language?: string
   visual: ProjectVisualType
@@ -22,8 +23,12 @@ export interface Project {
   modelUrl?: string
   coverImage?: string
   heroImage?: string
+  architectureImage?: string
   role?: string
+  roleShort?: string
   year?: string
+  team?: string
+  status?: string
   gallery?: Array<{ src: string, alt: string }>
   markdownDetails?: string
 }
@@ -53,13 +58,18 @@ export const FALLBACK_PROJECTS: Project[] = [
     category: "FULL-STACK & SAAS",
     context: "personnel",
     description:
-      "SaaS full-stack (en cours de développement) dédié à la gestion complète d'une auto-école. Il centralise les plannings, le suivi pédagogique (livret numérique REMC et examens blancs IPCSR), la vente de packs d'heures, la messagerie interne et la gestion du parc automobile, avec des espaces dédiés Élève, Moniteur et Gérant.",
+      "SaaS full-stack dédié à la gestion complète d'une auto-école. Il centralise les plannings, le suivi pédagogique (livret numérique REMC et examens blancs IPCSR), la vente de packs d'heures, la messagerie interne et la gestion du parc automobile, avec des espaces dédiés Élève, Moniteur et Gérant.",
     tags: ["React", "TypeScript", "Vite", "Node.js", "API REST", "JWT", "SQL", "Cron"],
     github: "https://github.com/Vivien-Pain/DrivPilot",
     visual: "dashboard",
     route: "/projets/drivpilot",
-    role: "SaaS de gestion pour auto-école (En cours)",
+    role: "SaaS de gestion pour auto-école",
+    roleShort: "Full-stack",
+    year: "Depuis mars 2026",
+    team: "Solo",
+    status: "En cours",
     coverImage: "/assets/fond/DrivPilot.jpeg",
+    architectureImage: "/assets/shemas/DrivPilot.jpeg",
     videos: [
       { label: "Espace Gérant", url: "/assets/video/DrivPilot-gerant.mp4" },
       { label: "Espace Élève", url: "/assets/video/DrivPilot-eleve.mp4" },
@@ -116,10 +126,16 @@ export const FALLBACK_PROJECTS: Project[] = [
     ],
     github: "https://github.com/Vivien-Pain/Feyt-Asso",
     demoUrl: "https://feytiat.wahelgader.fr/",
+    figmaUrl: "https://www.figma.com/design/m1Jw9nRrfmrkV2AKIcqyj6/SAE501--Copy-?node-id=155-660&t=imbwL0Wxi4HwSCQ6-1",
     visual: "civic",
-    role: "SAÉ 501 — Portail Vie Associative (Ville de Feytiat)",
+    role: "Portail Vie Associative (Ville de Feytiat)",
+    roleShort: "Full-stack & responsable front",
+    year: "Sept. – déc. 2026",
+    team: "Équipe de 4",
+    status: "Terminé",
     route: "/projets/feytasso",
     coverImage: "/assets/fond/feytAsso.jpeg",
+    architectureImage: "/assets/shemas/Feyt'Asso.jpeg",
     videos: [
       {
         label: "Interface Client",
@@ -152,7 +168,7 @@ export const FALLBACK_PROJECTS: Project[] = [
         alt: "Catalogue et réservation de matériel",
       },
       {
-        src: "/assets/gallery/feyt_admin_dash.jpeg",
+        src: "/assets/gallery/feyt_admin_dash.png",
         alt: "Tableau de bord du back-office administrateur",
       },
       {
@@ -187,8 +203,13 @@ export const FALLBACK_PROJECTS: Project[] = [
     github: "https://github.com/Vivien-Pain/SaaSBat",
     visual: "saasbat",
     route: "/projets/saasbat",
-    role: "SaaS de gestion de chantiers & devis BTP · MVP en cours",
+    role: "SaaS de gestion de chantiers & devis BTP",
+    roleShort: "Full-stack",
+    year: "Septembre 2026",
+    team: "Solo",
+    status: "Terminé",
     coverImage: "/assets/fond/SaasBat.jpeg",
+    architectureImage: "/assets/shemas/SaasBat.jpeg",
     videoUrl: "/assets/video/SaasBat.mp4",
     gallery: [
       {
@@ -222,7 +243,13 @@ export const FALLBACK_PROJECTS: Project[] = [
     github: "https://github.com/Vivien-Pain/Gestion-Absence",
     route: "/projets/gestion-absence",
     visual: "attendance",
+    role: "Application de gestion des présences en IUT",
+    roleShort: "Full-stack",
+    year: "Novembre 2026",
+    team: "Duo",
+    status: "Terminé",
     coverImage: "/assets/fond/Gestion-absence.jpeg",
+    architectureImage: "/assets/shemas/Gestion-Absence.jpeg",
     videoUrl: "/assets/video/Gestion-absence.mp4",
     gallery: [
       {
@@ -258,9 +285,16 @@ export const FALLBACK_PROJECTS: Project[] = [
       "Application de micro-blogging full-stack développée sur 1 mois (SAÉ 401, mars-avril 2025) en méthodologie agile par cycles (A à E). Elle combine une SPA réactive en React/TypeScript et une API REST sécurisée sous Symfony (authentification JWT), le tout conteneurisé avec Docker.",
     tags: ["React", "TypeScript", "Symfony", "PHP", "SQL", "JWT", "Docker", "Git"],
     github: "https://github.com/Vivien-Pain/Aurado",
+    figmaUrl: "https://www.figma.com/design/WWCyvNVOqshJx0r9ruk5Ov/SAE401_Vivien-Pain?node-id=35-2&t=imbwL0Wxi4HwSCQ6-1",
     visual: "aurado",
     route: "/projets/aurado",
+    role: "Application de micro-blog",
+    roleShort: "Full-stack",
+    year: "Mars – avril 2025",
+    team: "Solo",
+    status: "Terminé",
     coverImage: "/assets/fond/Aurado.jpeg",
+    architectureImage: "/assets/shemas/Aurado.jpeg",
     videoUrl: "/assets/video/Aurado.mp4",
     gallery: [
       {
@@ -288,8 +322,8 @@ export const FALLBACK_PROJECTS: Project[] = [
   {
     id: "hermestunneldachat",
     index: "06",
-    title: "Hermès — Tunnel d'achat",
-    displayName: "Hermès — Tunnel d'achat",
+    title: "E-commerce Hermès ",
+    displayName: "E-commerce Hermès",
     category: "FULL-STACK & SAAS",
     context: "universitaire",
     description:
@@ -298,8 +332,13 @@ export const FALLBACK_PROJECTS: Project[] = [
     github: "https://github.com/Vivien-Pain/Hermes-Tunnel-d-achat",
     route: "/projets/hermes-tunnel-d-achat",
     visual: "commerce",
-    role: "SAÉ 301 — Intégrer/Développer des parcours utilisateurs",
+    role: "Site e-commerce Click & Collect",
+    roleShort: "Full-stack",
+    year: "13 – 24 oct. 2024",
+    team: "Solo",
+    status: "Terminé",
     coverImage: "/assets/fond/Hermes.jpeg",
+    architectureImage: "/assets/shemas/Hermes.jpeg",
     videoUrl: "/assets/video/Hermes.mp4",
     gallery: [
       {
@@ -340,7 +379,13 @@ export const FALLBACK_PROJECTS: Project[] = [
     tags: ["HTML5", "CSS3", "JavaScript", "PHP", "SQL", "Architecture MVC", "SEO"],
     github: "https://github.com/Vivien-Pain/Site_de_Streaming",
     visual: "civic",
+    role: "Plateforme de streaming de films",
+    roleShort: "Full-stack",
+    year: "Mars – avril 2024",
+    team: "Solo",
+    status: "Terminé",
     coverImage: "/assets/fond/Site_Streaming.jpeg",
+    architectureImage: "/assets/shemas/Site-Streaming.jpeg",
     route: "/projets/site-de-streaming",
     videoUrl: "/assets/video/Site_Streaming.mp4",
     gallery: [
@@ -353,8 +398,8 @@ export const FALLBACK_PROJECTS: Project[] = [
   {
     id: "towerdefenseunity",
     index: "08",
-    title: "tower defense Unity",
-    displayName: "tower defense Unity",
+    title: "Tower Defense Unity",
+    displayName: "Tower Defense Unity",
     category: "3D & INTERACTION",
     context: "universitaire",
     description:
@@ -362,6 +407,11 @@ export const FALLBACK_PROJECTS: Project[] = [
     tags: ["Unity", "C#", "Three.js", "3D", "Game Design"],
     github: "https://github.com/Vivien-Pain/Tower-defense-unity",
     visual: "unity",
+    role: "Jeu de Tower Defense 3D sous Unity",
+    roleShort: "Conception & dev (Unity / C#)",
+    year: "Octobre 2026",
+    team: "Solo",
+    status: "Terminé",
     route: "/projets/tower-defense-unity",
     coverImage: "/assets/fond/unity.jpeg",
   },
@@ -376,8 +426,13 @@ export const FALLBACK_PROJECTS: Project[] = [
       "Jeu de cuisine en réalité mixte : des recettes aléatoires, un scanner de zone d’assiette et 9 ingrédients à assembler pour créer le burger parfait.",
     tags: ["A-Frame", "Three.js", "JavaScript", "WebXR", "HTML/CSS"],
     github: "https://github.com/Vivien-Pain/MakeBurger_VR",
-    homepage: "https://reichmalo.github.io/SAE402/",
+    demoUrl: "https://reichmalo.github.io/SAE402/",
     visual: "burger",
+    role: "Jeu de cuisine en réalité mixte (WebXR)",
+    roleShort: "Développement WebXR",
+    year: "19 janv. – 9 févr. 2025",
+    team: "Équipe de 3",
+    status: "Terminé",
     route: "/projets/makeburger-vr",
     videoUrl: "/assets/video/makeburger-vr.mp4",
     modelUrl: "/assets/models/makeburger-vr.glb",
@@ -410,8 +465,13 @@ export const FALLBACK_PROJECTS: Project[] = [
       "Tower Defense en réalité mixte avec détection de surface WebXR, placement du cristal et des tours au pointeur laser, 3 types de tours, 4 ennemis et audio 3D positionnel.",
     tags: ["A-Frame", "Three.js", "JavaScript", "WebXR", "HTML/CSS"],
     github: "https://github.com/Vivien-Pain/SAE402_TowerDefense",
-    homepage: "https://vivien-pain.github.io/TowerDefense_VR/",
+    demoUrl: "https://vivien-pain.github.io/TowerDefense_VR/",
     visual: "realtime",
+    role: "Tower Defense en réalité mixte (WebXR)",
+    roleShort: "Conception & dev WebXR",
+    year: "10 – 27 févr. 2025",
+    team: "Solo",
+    status: "Terminé",
     route: "/projets/tower-defense-vr",
     videoUrl: "/assets/video/towerdefense-vr.mp4",
     modelUrl: "/assets/models/towerdefense-vr.glb",
@@ -446,8 +506,14 @@ export const FALLBACK_PROJECTS: Project[] = [
     github: "https://github.com/Vivien-Pain/Map_Lycee",
     demoUrl: "https://vivien-pain.github.io/Map_Lycee/",
     route: "/projets/map-lycee",
+    role: "Carte interactive des candidatures BUT MMI",
+    roleShort: "Full-stack",
+    year: "16 – 20 déc. 2024",
+    team: "Solo",
+    status: "Terminé",
     videoUrl: "/assets/video/map-lycee.mp4",
     coverImage: "/assets/fond/mapLycee.jpeg",
+    architectureImage: "/assets/shemas/Map-Lycee.jpeg",
     visual: "map",
     gallery: [
       {
@@ -472,12 +538,17 @@ export const FALLBACK_PROJECTS: Project[] = [
     category: "UI & WEB",
     context: "universitaire",
     description:
-      "Guide pratique interactif présentant 12 fonctionnalités CSS modernes utiles dans le développement web, avec mode clair/sombre et accès direct à chaque fiche. avec un style scolaire et un mode clair/sombre.",
+      "Guide pratique interactif présentant 12 fonctionnalités CSS modernes utiles dans le développement web, avec un style scolaire, un mode clair/sombre et un accès direct à chaque fiche.",
     tags: ["HTML5", "CSS3", "JavaScript", "CSS Houdini"],
     github: "https://github.com/Vivien-Pain/feature-CSS",
-    homepage: "https://vivien-pain.github.io/feature-CSS/",
+    demoUrl: "https://vivien-pain.github.io/feature-CSS/",
     coverImage: "/assets/fond/featureCSS.jpeg",
     route: "/projets/feature-css",
+    role: "Guide interactif de 12 fonctionnalités CSS",
+    roleShort: "Front-end & UI",
+    year: "2026",
+    team: "Solo",
+    status: "Terminé",
     visual: "css",
     videoUrl: "/assets/video/Feature-CSS.mp4",
     gallery: [
@@ -511,13 +582,19 @@ export const FALLBACK_PROJECTS: Project[] = [
     category: "UI & WEB",
     context: "universitaire",
     description:
-      "Arbre de compétences interactif inspiré d'un circuit imprimé pour les étudiants en BUT MMI. Permet de suivre, d'éditer et de justifier sa progression sur l'ensemble des Apprentissages Critiques (AC), avec calcul des 5 grandes compétences, .",
+      "Arbre de compétences interactif inspiré d'un circuit imprimé pour les étudiants en BUT MMI. Permet de suivre, d'éditer et de justifier sa progression sur l'ensemble des Apprentissages Critiques (AC), avec calcul des 5 grandes compétences.",
     tags: ["HTML5", "CSS3", "JavaScript", "GSAP", "SVG", "Figma"],
     github: "https://github.com/Vivien-Pain/TreeSkill",
-    homepage: "https://vivien-pain.github.io/TreeSkill/",
+    demoUrl: "https://vivien-pain.github.io/TreeSkill/",
+    figmaUrl: "https://www.figma.com/design/V9tfKf1fE8FkNRGOGugxsp/SkillTree?m=auto&t=imbwL0Wxi4HwSCQ6-6",
     coverImage: "/assets/fond/treeSkill.jpeg",
     videoUrl: "/assets/video/treeskill.mp4",
     route: "/projets/treeskill",
+    role: "Arbre de compétences interactif BUT MMI",
+    roleShort: "Conception & front-end",
+    year: "8 – 19 déc. 2024",
+    team: "Solo",
+    status: "Terminé",
     gallery: [
       {
         src: "/assets/gallery/treeskill_boot.jpeg",
@@ -550,13 +627,16 @@ export const FALLBACK_PROJECTS: Project[] = [
     id: "totalenergieslemans",
     index: "14",
     title: "Jok'Race — TotalEnergies (24 Heures du Mans)",
-    displayName: "Jok'Race — 24 Heures du Mans",
+    displayName: "TotalEnergies — 24h du Mans",
     category: "FULL-STACK & SAAS",
     context: "stage",
-    role: "Stage chez Boréal Business (Bourges) — TotalEnergies",
+    role: "Animation interactive",
+    roleShort: "Dev logiciel & matériel",
     year: "Avril – mai 2026",
+    team: "Solo (supervisé)",
+    status: "Terminé (évolutif)",
     description:
-      "Développement complet (software et hardware) d'une animation interactive commandée par TotalEnergies pour l'édition 2026 des 24 Heures du Mans, réalisée en stage chez Boréal Business pour l'agence Jok'Race. Quatre bornes équipées d'écrans tactiles, de vrais pistolets à essence instrumentés et de rubans LED permettent à 4 joueurs d'atteindre un objectif de litres le plus vite et le plus précisément possible sans relâcher la gâchette, avec des cartes bonus et un classement journalier en temps réel.",
+      "Développement complet (software et hardware) d'une animation interactive pour TotalEnergies pour l'édition 2026 des 24 Heures du Mans, réalisée en stage chez Boréal Business. Quatre bornes équipées d'écrans tactiles, de vrais pistolets à essence instrumentés et de rubans LED permettent à 4 joueurs d'atteindre un objectif de litres le plus vite et précisément possible sans relâcher la gâchette, avec des cartes bonus et un classement journalier.",
     tags: [
       "Vue.js",
       "Node.js",
@@ -571,6 +651,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     route: "/projets/totalenergies-lemans",
     coverImage: "/assets/fond/total-energies-lemans.jpeg",
     heroImage: "/assets/gallery/lemans-bornes.jpeg",
+    architectureImage: "/assets/shemas/Total.jpeg",
     gallery: [
       {
         src: "/assets/gallery/lemans-pistolet.jpg",

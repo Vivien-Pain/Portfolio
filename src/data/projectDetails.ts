@@ -6,6 +6,65 @@ export interface FeatureCard {
   text: string
 }
 
+export const PROJECT_STORIES: Record<string, string[]> = {
+  drivpilot: [
+    "L'idée de DrivPilot est venue d'un constat concret : ma monitrice d'auto-école gérait encore tout sur papier, ce qui était compliqué au quotidien. Je voulais aussi tenter de créer mon propre SaaS pour rassembler le planning, le livret REMC, les paiements et le suivi du parc auto dans un seul outil, avec une vue différente selon qu'on est élève, moniteur ou gérant.",
+    "C'est mon premier projet solo sans être guidé ni supervisé par des professeurs : j'ai dû tout gérer seul, de la définition des idées et du MVP jusqu'à l'architecture et au développement de bout en bout. J'y ai notamment appris à cloisonner les rôles (un élève ne voit jamais les notes internes des moniteurs ni ne réserve sans crédit d'heures), à structurer une API REST avec JWT et à automatiser les rappels via des tâches cron.",
+  ],
+  feytasso: [
+    "SAÉ 501 réalisée pour la Ville de Feytiat, qui souhaitait remplacer les échanges par mail et les formulaires papier entre les associations locales et les services municipaux : réservations de salles et de matériel, campagnes annuelles et dossiers de subventions.",
+    "C'était mon premier vrai projet en équipe pour de vrais clients, et nous étions trois groupes en compétition : notre projet a été retenu pour être celui de la mairie. Au-delà de la technique (Next.js, Symfony/API Platform, sécurité et déploiement), j'y ai surtout appris à développer ensemble, à organiser la gestion de projet et à mener un produit complet de bout en bout.",
+  ],
+  saasbat: [
+    "Mon père est patron de son entreprise dans le bâtiment et passe énormément de temps à faire des devis. J'ai pensé SaaSBat pour lui faciliter la tâche sur le terrain : prendre des cotes, ranger les photos par zone de chantier et sortir un devis ou un bon de commande propre en PDF sans repasser des heures le soir sur le bureau.",
+    "Travailler sur des règles métier concrètes (unités de mesure, agrégation de matériaux, isolation des données par entreprise via des Voters Doctrine/Symfony). C'est aussi le projet où j'ai pris l'habitude d'ajouter PHPStan, PHP-CS-Fixer et des tests PHPUnit dès le début pour ne pas casser le calcul des devis.",
+  ],
+  gestionabsence: [
+    "Commande d'un professeur réalisée en duo : à l'IUT (BUT MMI), tout était géré sur papier, ce qui était long et compliqué pour la secrétaire comme pour tout le monde. L'objectif était de faire l'appel vite en début de cours, de pouvoir remplacer un collègue au pied levé et de permettre à l'administration de suivre les absences sur un semestre.",
+    "La contrainte clé du projet a été de concevoir l'interface avec le moins de clics possible pour déclarer une absence et rendre le suivi le plus clair possible pour tous : étudiants présents par défaut, bascule en un clic, enregistrement automatique et verrouillage de la feuille le soir pour garder une trace des modifications.",
+  ],
+  aurado: [
+    "SAÉ 401 sur 1 mois (mars-avril 2025) en méthodologie agile par cycles (A à E). L'objectif était de construire un réseau de micro-blogging complet avec un front découplé et une API REST, tout en gérant la modération et les contraintes légales, avec la liberté de créer le style graphique que l'on voulait.",
+    "C'était mon premier gros projet combinant Docker, Symfony et React. Il m'a appris à séparer proprement une SPA React/TypeScript d'une API Symfony sécurisée par JWT, et à bien modéliser les relations SQL en amont pour gérer les comptes privés, la censure et la suppression en cascade.",
+  ],
+  hermestunneldachat: [
+    "SAÉ 301 réalisée en 2 semaines (18 itérations) autour d'un site e-commerce en Click and Collect inspiré de l'univers Hermès. Il fallait à la fois soigner le rendu visuel et faire tourner un vrai panier connecté à une base MySQL.",
+    "J'y ai conçu un tunnel d'achat complet couvrant toutes les étapes de la commande, et c'était mon premier projet intégrant un système de connexion et d'authentification. Le rythme très court des itérations m'a aussi appris à prioriser l'essentiel tout en gardant une interface responsive soignée avec Tailwind CSS.",
+  ],
+  sitedestreaming: [
+    "SAÉ 203 menée en 2 semaines et demie (mars-avril 2024). Le but était de créer une plateforme de streaming de films (PrimeFlix) avec un découpage clair entre l'interface client, le back-office et la couche serveur.",
+    "Ce sont mes premiers vrais pas sur une architecture client / back-office / serveur en PHP et SQL, avec des composants HTML/CSS/JS réutilisables. L'itération surprise façon Docubay m'a appris à adapter rapidement une interface existante sans tout réécrire.",
+  ],
+  towerdefenseunity: [
+    "Après avoir appris les bases d'Unity, nous devions créer le jeu de notre choix pour montrer nos acquis. J'ai choisi de réaliser un Tower Defense dans la thématique d'une chambre d'enfant, avec des jouets détournés en tours et ennemis.",
+    "C'était mon premier jeu Unity : j'y ai appris à structurer une scène complète et à concevoir des prefabs réutilisables, à coder en C# la gestion des vagues d'ennemis, le ciblage automatique et les effets de zone (comme une flaque ralentissante), ainsi qu'à équilibrer le parcours et la difficulté pour que le jeu reste agréable à jouer.",
+  ],
+  makeburgervr: [
+    "Projet de réalité mixte (SAÉ 402) réalisé en équipe de 3 : un petit jeu de cuisine rapide pensé pour être pris en main sans tutoriel, avec des commandes générées aléatoirement et un empilement d'ingrédients à valider dans l'assiette.",
+    "Il m'a fait découvrir les contraintes de WebXR et d'A-Frame : les échelles, le placement dans l'espace réel et la détection des objets. Utiliser THREE.Box3 pour scanner l'assiette m'a permis d'obtenir une validation fiable sans moteur physique complexe.",
+  ],
+  towerdefensevr: [
+    "Ce projet arrivait juste après MakeBurger : nous avions le choix entre reprendre le projet à 3 pour l'améliorer ou repartir de zéro. J'ai choisi de créer un nouveau projet en solo, un Tower Defense en réalité mixte où l'on pose le terrain sur une surface réelle via WebXR pour défendre un cristal au pointeur laser.",
+    "J'y ai appris à rendre les interactions 3D lisibles (placement au laser, trois types de tours aux rôles bien distincts, ennemis au sol et volants) et à utiliser l'audio 3D positionnel pour que le joueur sente d'où viennent les vagues.",
+  ],
+  maplycee: [
+    "SAÉ 301 visant à aider l'IUT du Limousin à visualiser d'où viennent les candidats (néo-bacheliers et post-bac) au BUT MMI, pour mieux lire les bassins de recrutement.",
+    "J'y ai manipulé des données réelles sur une carte Leaflet : éviter la surcharge visuelle grâce au clustering dynamique, coupler la carte à un graphique par département et garder l'interface fluide avec des filtres instantanés.",
+  ],
+  featurecss: [
+    "Guide pratique réalisé en cours pour regrouper et tester 12 fonctionnalités CSS récentes (anchor positioning, @starting-style, field-sizing, Houdini…) dans un format clair, façon fiches de révision.",
+    "Ça m'a permis de voir à quel point le CSS moderne permet aujourd'hui de remplacer pas mal de JavaScript léger (animations liées au scroll, champs auto-dimensionnés, validation visuelle), tout en gardant un thème clair/sombre propre.",
+  ],
+  treeskill: [
+    "Outil pensé pour les étudiants du BUT MMI qui ont parfois du mal à visualiser où ils en sont sur l'ensemble des Apprentissages Critiques (AC). Le design en circuit imprimé rend le suivi plus lisible qu'un simple tableur.",
+    "J'y ai appris à passer d'une maquette SVG complexe sur Figma à une interface interactive animée avec GSAP, et à garder la logique JavaScript bien séparée du DOM pour gérer les sliders, les justifications, le recalcul des 5 compétences et l'export JSON.",
+  ],
+  totalenergieslemans: [
+    "Réalisé pendant mon stage chez Boréal Business (Bourges) pour l'agence Jok'Race, sur commande de TotalEnergies pour l'édition 2026 des 24 Heures du Mans. Quatre bornes en simultané sur le stand, avec de vrais pistolets à essence déjà assemblés et instrumentés qu'il fallait rendre vivants.",
+    "J'y ai appris à faire communiquer le logiciel et le matériel de façon fiable en condition événementielle (lecture analogique ADS1115, calibration par pistolet, rubans LED, vibreur et synchro WebSockets entre un serverMaster et 4 Raspberry Pi), mais aussi à gérer les retours clients, résoudre les problèmes rencontrés et respecter les deadlines.",
+  ],
+}
+
 export const TOWER_DEFENSE_MODELS: ModelItem[] = [
   {
     id: 'turret',

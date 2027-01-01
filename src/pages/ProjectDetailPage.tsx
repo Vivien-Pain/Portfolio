@@ -8,6 +8,7 @@ import { ProjectVideo } from "@/components/projects/ProjectVideo"
 import {
   MAKE_BURGER_LAYERS,
   PROJECT_FEATURES,
+  PROJECT_STORIES,
   TOWER_DEFENSE_MODELS,
 } from "../data/projectDetails"
 import {
@@ -101,6 +102,20 @@ export default function ProjectDetail() {
   const selectedVideo = hasProjectVideos ? videos[activeVideoIndex] : undefined
   const hasVideo = hasProjectVideos || Boolean(project.videoUrl)
   const featureCards = PROJECT_FEATURES[project.id]
+  const story = PROJECT_STORIES[project.id]
+  const contextText = story?.[0]
+  const learningsText = story?.[1]
+
+  let sectionStep = 0
+  const nextSectionNumber = () => String(++sectionStep).padStart(2, "0")
+  const contextSectionNumber = contextText ? nextSectionNumber() : ""
+  const videoSectionNumber = hasVideo ? nextSectionNumber() : ""
+  const viewerSectionNumber = has3DViewer ? nextSectionNumber() : ""
+  const featuresSectionNumber =
+    featureCards || project.markdownDetails ? nextSectionNumber() : ""
+  const learningsSectionNumber = learningsText ? nextSectionNumber() : ""
+  const gallerySectionNumber =
+    project.gallery && project.gallery.length > 0 ? nextSectionNumber() : ""
 
   return (
     <div className="case-page">
@@ -125,31 +140,66 @@ export default function ProjectDetail() {
 
       <main>
         <section className="case-hero project-detail-hero">
-          <div className="case-hero-top">
-            <p className="eyebrow">{project.category}</p>
-            <span className={`context-badge context-badge--${project.context}`}>
-              {project.context === "personnel"
-                ? "Personnel"
-                : project.context === "stage"
-                  ? "Stage"
-                  : "Universitaire"}
-            </span>
-            {project.role && (
-              <span className="context-badge">{project.role}</span>
-            )}
-          </div>
-
           <div className="case-title-grid project-detail-title-grid">
-            <h1>{project.displayName}</h1>
+            <div>
+              <p className="eyebrow" style={{ marginBottom: ".5rem" }}>
+                {project.category}
+              </p>
+              <div className="project-detail-heading">
+                <h1>{project.displayName}</h1>
+                {project.role && (
+                  <span className="project-detail-subtitle">{project.role}</span>
+                )}
+              </div>
+            </div>
+            <div
+              aria-label="Informations clés du projet"
+              className="case-facts project-facts"
+            >
+              <div>
+                <span>Type</span>
+                <strong>
+                  {project.context === "personnel"
+                    ? "Personnel"
+                    : project.context === "stage"
+                      ? "Stage"
+                      : "Universitaire"}
+                </strong>
+              </div>
+              {project.roleShort && (
+                <div>
+                  <span>Rôle</span>
+                  <strong>{project.roleShort}</strong>
+                </div>
+              )}
+              {project.year && (
+                <div>
+                  <span>Période</span>
+                  <strong>{project.year}</strong>
+                </div>
+              )}
+              {project.team && (
+                <div>
+                  <span>Équipe</span>
+                  <strong>{project.team}</strong>
+                </div>
+              )}
+              {project.status && (
+                <div>
+                  <span>Statut</span>
+                  <strong>{project.status}</strong>
+                </div>
+              )}
+            </div>
             <div className="project-detail-hero-info">
               <p className="case-lead">{project.description}</p>
-              <div className="tags" style={{ marginTop: "1.25rem" }}>
+              <div className="tags" style={{ marginTop: "1rem" }}>
                 {project.tags.map((tag) => (
                   <span key={tag}>{tag}</span>
                 ))}
               </div>
-              {(project.github || project.demoUrl || project.homepage) && (
-                <div className="modal-actions">
+              {(project.github || project.demoUrl || project.homepage || project.figmaUrl) && (
+                <div className="modal-actions" style={{ marginTop: "1.15rem" }}>
                   {project.github && (
                     <a
                       className="button button--primary"
@@ -170,11 +220,33 @@ export default function ProjectDetail() {
                       Démo live <ArrowIcon />
                     </a>
                   )}
+                  {project.figmaUrl && (
+                    <a
+                      className="button button--outline"
+                      href={project.figmaUrl}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      Maquette Figma <ArrowIcon />
+                    </a>
+                  )}
                 </div>
               )}
             </div>
           </div>
         </section>
+
+        {contextText && (
+          <section className="case-section case-editorial">
+            <div className="case-editorial-grid">
+              <div className="case-editorial-head">
+                <p className="eyebrow">{contextSectionNumber} · Genèse</p>
+                <h2>Contexte.</h2>
+              </div>
+              <p className="case-editorial-text">{contextText}</p>
+            </div>
+          </section>
+        )}
 
         {!hasVideo && (project.heroImage || project.coverImage) && !isUnityTowerDefense && (
           <section className="case-section">
@@ -203,7 +275,7 @@ export default function ProjectDetail() {
         {hasVideo && (
           <section className="case-section">
             <div className="case-section-title">
-              <p className="eyebrow">01 · Démonstration vidéo</p>
+              <p className="eyebrow">{videoSectionNumber} · Démonstration vidéo</p>
               <h2>Aperçu en vidéo.</h2>
             </div>
             {hasProjectVideos ? (
@@ -263,7 +335,11 @@ export default function ProjectDetail() {
               </div>
             ) : (
               project.videoUrl && (
-                <ProjectVideo src={project.videoUrl} title={project.title} />
+                <ProjectVideo
+                  mobile={project.id === "aurado"}
+                  src={project.videoUrl}
+                  title={project.title}
+                />
               )
             )}
           </section>
@@ -274,8 +350,8 @@ export default function ProjectDetail() {
             <div className="case-section-title">
               <p className="eyebrow">
                 {isUnityTowerDefense
-                  ? `${hasVideo ? "02" : "01"} · Scène diorama`
-                  : `${hasVideo ? "02" : "01"} · Modèles 3D`}
+                  ? `${viewerSectionNumber} · Scène diorama`
+                  : `${viewerSectionNumber} · Modèles 3D`}
               </p>
               <h2>
                 {isUnityTowerDefense
@@ -310,12 +386,7 @@ export default function ProjectDetail() {
           <section className="case-section">
             <div className="case-section-title">
               <p className="eyebrow">
-                {hasVideo && has3DViewer
-                  ? "03"
-                  : hasVideo || has3DViewer
-                    ? "02"
-                    : "01"}{" "}
-                · Détails techniques
+                {featuresSectionNumber} · Détails techniques
               </p>
               <h2>Architecture & fonctionnalités.</h2>
             </div>
@@ -335,6 +406,38 @@ export default function ProjectDetail() {
                 {project.markdownDetails?.replace(/\*\*/g, "")}
               </div>
             )}
+
+            {project.architectureImage && (
+              <figure className="case-schema">
+                <img
+                  alt={`Schéma d'architecture de ${project.displayName}`}
+                  className="cursor-zoom-in"
+                  loading="lazy"
+                  onClick={() =>
+                    setLightboxImage({
+                      src: project.architectureImage!,
+                      alt: `Schéma d'architecture de ${project.displayName}`,
+                    })
+                  }
+                  src={project.architectureImage}
+                />
+                <figcaption>
+                  Schéma d&apos;architecture — cliquer pour agrandir.
+                </figcaption>
+              </figure>
+            )}
+          </section>
+        )}
+
+        {learningsText && (
+          <section className="case-section case-editorial">
+            <div className="case-editorial-grid">
+              <div className="case-editorial-head">
+                <p className="eyebrow">{learningsSectionNumber} · Bilan</p>
+                <h2>Ce que j&apos;ai appris.</h2>
+              </div>
+              <p className="case-editorial-text">{learningsText}</p>
+            </div>
           </section>
         )}
 
@@ -343,13 +446,7 @@ export default function ProjectDetail() {
             images={project.gallery}
             onSelectImage={setLightboxImage}
             projectId={project.id}
-            sectionNumber={
-              hasVideo && has3DViewer
-                ? "04"
-                : hasVideo || has3DViewer
-                  ? "03"
-                  : "02"
-            }
+            sectionNumber={gallerySectionNumber}
           />
         )}
       </main>

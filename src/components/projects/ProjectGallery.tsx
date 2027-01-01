@@ -64,14 +64,11 @@ export function ProjectGallery({
 
   return (
     <section className="case-section">
-      <div className="case-section-title flex items-end justify-between gap-4">
+      <div className="case-section-title">
         <div>
           <p className="eyebrow">{sectionNumber} · Galerie</p>
-          <h2>Captures du projet.</h2>
+          <h2 style={{ textWrap: 'nowrap' }}>Captures du projet.</h2>
         </div>
-        <span className="text-sm font-medium text-neutral-500">
-          {count} capture{count > 1 ? 's' : ''}
-        </span>
       </div>
 
       <div className={`grid gap-4 items-stretch ${getGridClass()}`}>
@@ -79,7 +76,7 @@ export function ProjectGallery({
           const isHero = !isMobileProject && index === 0 && (count === 3 || count >= 5)
           const isAuradoDb = isMobileProject && count === 5 && index === 4
 
-          return (
+          return ( 
             <button
               key={item.src}
               type="button"

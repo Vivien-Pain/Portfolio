@@ -7,7 +7,7 @@ export function Hero() {
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">
-              Portfolio · 2026 <span>Orléans, France</span>
+              Portfolio · 2027 <span>Orléans, France</span>
             </p>
             <h1>Vivien Pain</h1>
             <h2>Développeur Full-Stack</h2>

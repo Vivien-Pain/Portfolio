@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 interface ProjectVideoProps {
   src: string
   title?: string
+  mobile?: boolean
 }
 
 function formatTime(seconds: number): string {
@@ -12,7 +13,7 @@ function formatTime(seconds: number): string {
   return `${mins}:${secs.toString().padStart(2, '0')}`
 }
 
-export function ProjectVideo({ src, title }: ProjectVideoProps) {
+export function ProjectVideo({ src, title, mobile = false }: ProjectVideoProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -69,18 +70,24 @@ export function ProjectVideo({ src, title }: ProjectVideoProps) {
 
   return (
     <div
-      className={`project-video-wrap project-video-frame${isPlaying ? ' is-playing' : ''}`}
+      className={`project-video-wrap project-video-frame${mobile ? ' project-video-frame--mobile' : ''}${isPlaying ? ' is-playing' : ''}`}
       ref={containerRef}
     >
-      <div className="project-video-chrome">
-        <div aria-hidden="true" className="project-video-dots">
-          <span />
-          <span />
+      {mobile ? (
+        <div aria-hidden="true" className="project-video-phone-notch">
           <span />
         </div>
-        <span className="project-video-title">{title || 'Démonstration vidéo'}</span>
-        <span className="project-video-badge">Vidéo</span>
-      </div>
+      ) : (
+        <div className="project-video-chrome">
+          <div aria-hidden="true" className="project-video-dots">
+            <span />
+            <span />
+            <span />
+          </div>
+          <span className="project-video-title">{title || 'Démonstration vidéo'}</span>
+          <span className="project-video-badge">Vidéo</span>
+        </div>
+      )}
 
       <div className="project-video-stage">
         <video

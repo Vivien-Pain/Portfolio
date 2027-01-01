@@ -354,7 +354,80 @@
 .project-video-wrap video {
   cursor: pointer;
   display: block;
-  max-height: 36rem;
+  height: auto;
+  width: 100%;
+}
+
+.project-video-wrap video:fullscreen {
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  width: 100%;
+}
+
+.project-video-frame--mobile {
+  background: #171312;
+  border: 9px solid #171312;
+  border-radius: 2.3rem;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .14),
+    0 24px 60px rgba(45, 10, 18, .22);
+  margin: 0 auto;
+  max-width: min(17.5rem, 42vh);
+  overflow: hidden;
+  position: relative;
+}
+
+.project-video-phone-notch {
+  display: flex;
+  justify-content: center;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: .6rem;
+  z-index: 3;
+}
+
+.project-video-phone-notch span {
+  background: #171312;
+  border-radius: 999px;
+  height: 1.25rem;
+  width: 5.5rem;
+}
+
+.project-video-frame--mobile .project-video-stage {
+  border-radius: 1.9rem;
+  overflow: hidden;
+}
+
+.project-video-frame--mobile .project-video-controls {
+  border-radius: 0 0 1.9rem 1.9rem;
+  padding: .65rem .75rem;
+}
+
+.project-video-frame--mobile:fullscreen {
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: none;
+}
+
+.project-video-frame--mobile:fullscreen .project-video-phone-notch {
+  display: none;
+}
+
+.project-video-frame--mobile:fullscreen .project-video-stage {
+  border-radius: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.project-video-frame--mobile:fullscreen video {
+  height: 100%;
+  object-fit: contain;
   width: 100%;
 }
 
@@ -643,26 +716,61 @@
 
 /* --- ProjectDetail hero overlap fix --- */
 .project-detail-title-grid {
-  align-items: start;
-  display: grid;
-  gap: 2.5rem;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.project-detail-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+}
+
+.project-detail-subtitle {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: -.01em;
 }
 
 .project-detail-title-grid h1 {
   font-size: clamp(2.4rem, 5vw, 4.4rem) !important;
   line-height: 1.02 !important;
+  margin-left: 0;
   overflow-wrap: anywhere;
   white-space: normal !important;
 }
 
 .project-detail-hero-info {
+  max-width: 100%;
   min-width: 0;
+}
+
+.project-detail-hero-info .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.25rem !important;
+}
+
+.project-detail-hero-info .tags span {
+  background: color-mix(in srgb, var(--wine) 8%, var(--white));
+  border: 1px solid color-mix(in srgb, var(--wine) 28%, transparent);
+  border-radius: .35rem;
+  color: var(--wine);
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  padding: .35rem .7rem;
 }
 
 @media (max-width: 900px) {
   .project-detail-title-grid {
-    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
 

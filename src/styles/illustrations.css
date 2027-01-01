@@ -1640,7 +1640,7 @@
 }
 
 .skills-atlas-card--5>p {
-  color: #e2cbd0;
+  color: #f5ecee;
 }
 
 .skills-atlas-card--5 .skills-atlas-watermark {
@@ -1751,6 +1751,12 @@
   z-index: 2;
 }
 
+.skills-atlas-card--1 .skills-atlas-list,
+.skills-atlas-card--2 .skills-atlas-list {
+  column-gap: .75rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .skills-atlas-list>span {
   align-items: center;
   display: flex;
@@ -1762,6 +1768,11 @@
 
 .skills-atlas-list>span:nth-child(even) {
   padding-left: 1rem;
+}
+
+.skills-atlas-card--1 .skills-atlas-list>span:nth-child(even),
+.skills-atlas-card--2 .skills-atlas-list>span:nth-child(even) {
+  padding-left: 0;
 }
 
 .skills-atlas-list i {
@@ -1793,6 +1804,7 @@
   height: 100%;
   object-fit: contain;
   opacity: .82;
+  transition: filter .2s ease, opacity .2s ease;
   width: 100%;
 }
 
@@ -1807,15 +1819,75 @@
   opacity: 1;
 }
 
-.skills-atlas-card--5 .tech-mark--logo img {
-  filter: brightness(0) invert(1);
-  mix-blend-mode: normal;
-  opacity: .78;
+.skills-atlas-card--1 .tech-mark--logo img[src*="panda"] {
+  filter: brightness(0) saturate(100%) invert(68%) sepia(20%) saturate(821%) hue-rotate(294deg) brightness(90%) contrast(86%) !important;
+  opacity: 1 !important;
 }
 
-.skills-atlas-list>span:hover .tech-mark img {
-  filter: none;
-  opacity: 1;
+.skills-atlas-card--1 .tech-mark img[src*="Excel"],
+.skills-atlas-card--1 .tech-mark img[src*="excel"] {
+  filter: grayscale(100%) sepia(100%) hue-rotate(295deg) saturate(160%) brightness(85%) contrast(95%) !important;
+  opacity: 1 !important;
+}
+
+.tech-mark:has(img[src*="aftereffect"]) {
+  position: relative;
+}
+
+.tech-mark img[src*="aftereffect"] {
+  filter: none !important;
+  opacity: 0 !important;
+  transition: opacity .2s ease;
+}
+
+.tech-mark:has(img[src*="aftereffect"])::before {
+  color: var(--wine);
+  content: 'Ae';
+  font-family: var(--sans);
+  font-size: .58rem;
+  font-style: normal;
+  font-weight: 700;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity .2s ease;
+}
+
+/* Au survol : vraies couleurs pour Excel et After Effects */
+.skills-atlas-list>span:hover .tech-mark:has(img[src*="aftereffect"])::before {
+  opacity: 0;
+}
+
+.tech-mark img[src*="vite"] {
+  filter: grayscale(100%) sepia(100%) hue-rotate(300deg) saturate(240%) brightness(75%) contrast(125%) !important;
+  opacity: .92 !important;
+}
+
+.skills-atlas-list>span:hover .tech-mark img:not([src*="panda"]) {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.skills-atlas-card--5 .tech-mark img {
+  filter: brightness(0) invert(1) !important;
+  mix-blend-mode: normal;
+  opacity: .88 !important;
+}
+
+/* TypeScript (carte 02 claire) : teinté en bordeaux au repos */
+.tech-mark img[src*="Typescript"],
+.tech-mark img[src*="typescript"] {
+  filter: grayscale(100%) sepia(100%) hue-rotate(300deg) saturate(260%) brightness(62%) contrast(115%) !important;
+  opacity: .9 !important;
+}
+
+.tech-mark--concept svg {
+  transition: color .2s ease;
+}
+
+.skills-atlas-list>span:hover .tech-mark--concept {
+  color: var(--brand-color, var(--wine));
 }
 
 .tech-mark--copilot img {
@@ -2305,4 +2377,3 @@ footer a {
     animation-iteration-count: 1 !important;
   }
 }
-

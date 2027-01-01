@@ -157,7 +157,7 @@ export function ContactSection() {
         <span aria-label="Vivien Pain" className="logo logo--light">
           <BrandLogo />
         </span>
-        <p>© 2026 Vivien Pain</p>
+        <p>© 2027 Vivien Pain</p>
         <a aria-label="Retour en haut" href="#accueil">
           <ArrowIcon direction="up" />
         </a>

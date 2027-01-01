@@ -461,6 +461,7 @@
 }
 
 .projects {
+  background: #f1ede7;
   border-top: 1px solid var(--taupe);
   overflow: hidden;
   position: relative;
@@ -559,11 +560,12 @@
 
 .project-card {
   background: var(--white);
-  border: 1px solid var(--taupe);
-  border-radius: .55rem;
+  border: 1px solid color-mix(in srgb, var(--taupe-dark) 75%, var(--taupe));
+  border-radius: .65rem;
+  box-shadow: 0 4px 18px rgba(45, 10, 18, .055);
   overflow: hidden;
   position: relative;
-  transition: box-shadow .25s ease, transform .25s ease;
+  transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease;
 }
 
 .project-card {

@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { CSSProperties, ReactNode } from 'react'
 import { techIcons } from '@/data/skills'
 
 export function BrandLogo({ className = '' }: { className?: string }) {
@@ -165,8 +165,176 @@ export function TechMark({ index, name }: { index: number; name: string }) {
         <path d="m10.7 8.2-3.4 6.6m6-6.6 3.4 6.6M8.5 17h7" />
       </>
     ),
+    MongoDB: (
+      <>
+        <path d="M12 3c4 4.2 5.5 7.5 5.5 10.6 0 3.2-2.2 5.6-5.5 6.9-3.3-1.3-5.5-3.7-5.5-6.9C6.5 10.5 8 7.2 12 3Z" />
+        <path d="M12 8v12.5" />
+      </>
+    ),
+    Pandas: (
+      <>
+        <rect height="16" rx="2" width="16" x="4" y="4" />
+        <path d="M4 9.5h16M4 14.5h16M9.5 4v16" />
+      </>
+    ),
+    Prisma: (
+      <>
+        <path d="m12 3 7.5 13-7.5 5-7.5-5L12 3Z" />
+        <path d="M12 3v18" />
+      </>
+    ),
+    Doctrine: (
+      <>
+        <path d="M6 5h6a7 7 0 0 1 0 14H6V5Z" />
+        <path d="M10 12h6m-2.5-2.5L16 12l-2.5 2.5" />
+      </>
+    ),
+    'Apache / Nginx': (
+      <>
+        <rect height="6" rx="1.5" width="16" x="4" y="4.5" />
+        <rect height="6" rx="1.5" width="16" x="4" y="13.5" />
+        <path d="M8 7.5h.01M8 16.5h.01M11.5 7.5h4.5M11.5 16.5h4.5" />
+      </>
+    ),
+    Excel: (
+      <>
+        <rect height="16" rx="2" width="16" x="4" y="4" />
+        <path d="M9 9l6 6m0-6-6 6" />
+      </>
+    ),
+    TypeScript: (
+      <>
+        <rect height="16" rx="2.5" width="16" x="4" y="4" />
+        <path d="M7.5 10h4.5m-2.25 0v6.5" />
+        <path d="M16.5 10.6c-.4-.4-.9-.6-1.5-.6-1 0-1.7.6-1.7 1.4 0 .8.6 1.2 1.7 1.5 1.1.3 1.7.7 1.7 1.6 0 1-.8 1.6-1.9 1.6-.7 0-1.3-.2-1.8-.7" />
+      </>
+    ),
+    'Next.js': (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M9 16V8l7 9.5" />
+        <path d="M15 8v4" />
+      </>
+    ),
+    Vite: (
+      <>
+        <path d="M13.5 3 5.5 13h5.5l-1 8 8.5-10H13l.5-8Z" />
+      </>
+    ),
+    WebGL: (
+      <>
+        <path d="m12 3 7.5 4.2v9.6L12 21l-7.5-4.2V7.2L12 3Z" />
+        <path d="m4.5 7.2 7.5 4.3 7.5-4.3M12 11.5V21" />
+      </>
+    ),
+    Accessibilité: (
+      <>
+        <circle cx="12" cy="5.5" r="1.8" />
+        <path d="M5 9.5h14M12 9.5V15m0 0-3 5m3-5 3 5" />
+      </>
+    ),
+    'GitHub Actions': (
+      <>
+        <circle cx="6.5" cy="7" r="2.2" />
+        <circle cx="17.5" cy="7" r="2.2" />
+        <circle cx="12" cy="17.5" r="2.2" />
+        <path d="M8.7 7h6.6M7.6 8.9l3.3 6.7m5.5-6.7-3.3 6.7" />
+      </>
+    ),
+    'Docker Compose': (
+      <>
+        <path d="m12 3.5 8 4-8 4-8-4 8-4Z" />
+        <path d="m4 12 8 4 8-4M4 16.5l8 4 8-4" />
+      </>
+    ),
+    PHPUnit: (
+      <>
+        <path d="M9.5 4h5M10.5 4v5.2L5.5 18a1.5 1.5 0 0 0 1.3 2.2h10.4a1.5 1.5 0 0 0 1.3-2.2l-5-8.8V4" />
+        <path d="m9.5 15.5 1.8 1.8 3.2-3.5" />
+      </>
+    ),
+    ESLint: (
+      <>
+        <path d="M12 3 19.5 7.3v9.4L12 21l-7.5-4.3V7.3L12 3Z" />
+        <path d="m12 7.5 4 2.3v4.4L12 16.5l-4-2.3V9.8L12 7.5Z" />
+      </>
+    ),
+    SSH: (
+      <>
+        <rect height="15" rx="2" width="18" x="3" y="4.5" />
+        <path d="m7 10 2.5 2L7 14m4.5 1h4.5" />
+      </>
+    ),
+    Wireframing: (
+      <>
+        <rect height="16" rx="2" width="18" x="3" y="4" />
+        <path d="M3 9h18M9 9v11" />
+      </>
+    ),
+    Maquettage: (
+      <>
+        <path d="m12 19 7-7-3-3-7 7-1 4 4-1Z" />
+        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18" />
+        <circle cx="11" cy="11" r="1.5" />
+      </>
+    ),
+    'Design System': (
+      <>
+        <path d="m12 3.5 8 4.2-8 4.2-8-4.2 8-4.2Z" />
+        <path d="m4 12 8 4.2 8-4.2M4 16.3l8 4.2 8-4.2" />
+      </>
+    ),
+    'UI/UX Design': (
+      <>
+        <path d="m12 3.5 1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2L5 10.5l5.2-1.8L12 3.5Z" />
+        <path d="M18.5 16.5v3m-1.5-1.5h3" />
+      </>
+    ),
+    'After Effects': (
+      <>
+        <rect height="16" rx="2.5" width="16" x="4" y="4" />
+        <path d="M7.5 15.5 9.8 8.5l2.2 7m-3.6-2.2h2.8" />
+        <path d="M13.5 13.3h3.2c0-1.6-.7-2.6-1.6-2.6s-1.7 1-1.7 2.5c0 1.5.7 2.4 1.9 2.4.6 0 1-.2 1.3-.5" />
+      </>
+    ),
+    Kanban: (
+      <>
+        <rect height="16" rx="2" width="18" x="3" y="4" />
+        <path d="M9 4v16M15 4v16M6 8h1m4 0h2m4 0h1M6 12h1m4 0h2" />
+      </>
+    ),
+  }
+  const brandColors: Record<string, string> = {
+    MongoDB: '#47A248',
+    Pandas: '#150458',
+    Prisma: '#2D3748',
+    Doctrine: '#FC6A31',
+    'Apache / Nginx': '#009639',
+    Excel: '#217346',
+    TypeScript: '#3178C6',
+    'Next.js': '#111111',
+    Vite: '#646CFF',
+    WebGL: '#990000',
+    Accessibilité: '#005A9C',
+    'GitHub Actions': '#2088FF',
+    'Docker Compose': '#2496ED',
+    PHPUnit: '#3C9CD7',
+    ESLint: '#4B32C3',
+    SSH: '#4D4D4D',
+    Wireframing: '#6D1527',
+    Maquettage: '#A259FF',
+    'Design System': '#F24E1E',
+    'UI/UX Design': '#E11D48',
+    'After Effects': '#9999FF',
+    Kanban: '#0079BF',
+    'Audit SEO': '#4285F4',
+    'Agile / Scrum': '#009688',
+    Automatisation: '#FF6D00',
+    'Prompt engineering': '#7C3AED',
+    'Agents IA': '#0EA5E9',
   }
   const conceptIcon = conceptIcons[name]
+  const brandColor = brandColors[name]
   const markClass = icon
     ? `tech-mark tech-mark--logo${isAdobe ? ` tech-mark--adobe tech-mark--${name.toLowerCase()}` : ''}${isCopilot ? ' tech-mark--copilot' : ''}${backendLetterMark ? ` tech-mark--letter tech-mark--${name.split('.')[0].toLowerCase()}` : ''}`
     : conceptIcon
@@ -174,7 +342,14 @@ export function TechMark({ index, name }: { index: number; name: string }) {
       : 'tech-mark'
 
   return (
-    <i className={markClass}>
+    <i
+      className={markClass}
+      style={
+        brandColor
+          ? ({ '--brand-color': brandColor } as CSSProperties)
+          : undefined
+      }
+    >
       {icon ? (
         backendLetterMark ? (
           <span aria-hidden="true" className="tech-letter">
