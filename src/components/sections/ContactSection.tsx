@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react'
 import { ArrowIcon, BrandLogo } from '@/components/ui/Icons'
+import { Reveal } from '@/components/ui/MotionPrimitives'
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -56,7 +57,7 @@ export function ContactSection() {
   return (
     <section className="contact" id="contact">
       <div className="contact-inner">
-        <div className="contact-copy">
+        <Reveal className="contact-copy">
           <p className="eyebrow">04 · Contact</p>
           <h2>
             Discutons d’un projet
@@ -78,9 +79,10 @@ export function ContactSection() {
               LinkedIn <ArrowIcon />
             </a>
           </div>
-        </div>
+        </Reveal>
 
-        <form className="contact-form" noValidate onSubmit={submitForm}>
+        <Reveal delay={0.1}>
+          <form className="contact-form" noValidate onSubmit={submitForm}>
           <div className="form-row">
             <label>
               Nom
@@ -152,6 +154,7 @@ export function ContactSection() {
             </p>
           )}
         </form>
+        </Reveal>
       </div>
       <footer>
         <span aria-label="Vivien Pain" className="logo logo--light">

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { AnimatePresence, motion } from 'motion/react'
 import {
   FALLBACK_PROJECTS,
   fetchProjectMarkdownDetails,
@@ -8,6 +9,7 @@ import {
   ProjectCategory,
 } from '@/data/projects'
 import { ArrowIcon, GithubIcon } from '@/components/ui/Icons'
+import { EASE_OUT, Reveal } from '@/components/ui/MotionPrimitives'
 import { ProjectVisual } from '@/components/projects/ProjectVisual'
 
 type FilterOption = 'TOUS' | ProjectCategory
@@ -66,13 +68,13 @@ export function ProjectsSection() {
 
   return (
     <section className="projects section-wrap" id="projets">
-      <div className="section-heading">
+      <Reveal className="section-heading">
         <div>
           <p className="eyebrow">01 · Travaux récents</p>
           <h2>Mes projets</h2>
         </div>
         <p>Des projets réalisés en cours, en stage et sur mon temps personnel.</p>
-      </div>
+      </Reveal>
 
       {/* Barre d'outils : Filtres + Switch Grille / Liste */}
       <div className="projects-toolbar">
@@ -109,26 +111,41 @@ export function ProjectsSection() {
       </div>
 
       {/* VUE 1 : Grille compacte 3 colonnes */}
-      {viewMode === 'grid' ? (
-        <div className="pgrid-3">
-          {visibleProjects.map((project) => {
-            const visibleTags = project.tags.slice(0, 3)
-            const extraCount = project.tags.length - 3
+      <AnimatePresence mode="wait">
+        {viewMode === 'grid' ? (
+          <motion.div
+            animate={{ opacity: 1, y: 0 }}
+            className="pgrid-3"
+            exit={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: 12 }}
+            key={`grid-${activeFilter}`}
+            transition={{ duration: 0.28, ease: EASE_OUT }}
+          >
+            {visibleProjects.map((project, index) => {
+              const visibleTags = project.tags.slice(0, 3)
+              const extraCount = project.tags.length - 3
 
-            return (
-              <article
-                className="pcard"
-                key={project.id}
-                onClick={() => handleCardClick(project)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    handleCardClick(project)
-                  }
-                }}
-                role="button"
-                tabIndex={0}
-              >
+              return (
+                <motion.article
+                  animate={{ opacity: 1, y: 0 }}
+                  className="pcard"
+                  initial={{ opacity: 0, y: 14 }}
+                  key={project.id}
+                  onClick={() => handleCardClick(project)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      handleCardClick(project)
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  transition={{
+                    duration: 0.35,
+                    delay: Math.min(index * 0.045, 0.25),
+                    ease: EASE_OUT,
+                  }}
+                >
                 <div className="pcard__media">
                   <ProjectVisual
                     alt={project.displayName}
@@ -175,27 +192,41 @@ export function ProjectsSection() {
                     </div>
                   </div>
                 </div>
-              </article>
-            )
-          })}
-        </div>
-      ) : (
-        /* VUE 2 : Liste index éditoriale */
-        <div className="plist">
-          {visibleProjects.map((project, index) => (
-            <article
-              className="prow"
-              key={project.id}
-              onClick={() => handleCardClick(project)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  handleCardClick(project)
-                }
-              }}
-              role="button"
-              tabIndex={0}
-            >
+                </motion.article>
+              )
+            })}
+          </motion.div>
+        ) : (
+          /* VUE 2 : Liste index éditoriale */
+          <motion.div
+            animate={{ opacity: 1, y: 0 }}
+            className="plist"
+            exit={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: 12 }}
+            key={`list-${activeFilter}`}
+            transition={{ duration: 0.28, ease: EASE_OUT }}
+          >
+            {visibleProjects.map((project, index) => (
+              <motion.article
+                animate={{ opacity: 1, y: 0 }}
+                className="prow"
+                initial={{ opacity: 0, y: 10 }}
+                key={project.id}
+                onClick={() => handleCardClick(project)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    handleCardClick(project)
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                transition={{
+                  duration: 0.3,
+                  delay: Math.min(index * 0.035, 0.2),
+                  ease: EASE_OUT,
+                }}
+              >
               <span className="prow__num">{String(index + 1).padStart(2, '0')}</span>
 
               <div className="prow__main">
@@ -239,10 +270,11 @@ export function ProjectsSection() {
                   <GithubIcon />
                 </a>
               </div>
-            </article>
-          ))}
-        </div>
-      )}
+              </motion.article>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Bouton Voir plus / Réduire */}
       {activeFilter === 'TOUS' && filteredProjects.length > INITIAL_VISIBLE_COUNT && (

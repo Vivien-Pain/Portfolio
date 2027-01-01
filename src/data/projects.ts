@@ -11,6 +11,7 @@ export interface Project {
   context: ProjectContext
   description: string
   tags: string[]
+  badge?: string
   github?: string
   demoUrl?: string
   figmaUrl?: string
@@ -113,7 +114,8 @@ export const FALLBACK_PROJECTS: Project[] = [
     category: "FULL-STACK & SAAS",
     context: "universitaire",
     description:
-      "Plateforme web full-stack réalisée dans le cadre de la SAÉ 501 pour la Ville de Feytiat, dématérialisant les démarches entre associations et services municipaux : réservation de salles et de matériel, campagnes annuelles, subventions avec coffre-fort numérique et portail citoyen avec assistant IA.",
+      "Plateforme full-stack pour la Ville de Feytiat dématérialisant les démarches associatives : réservations, campagnes annuelles, subventions et portail citoyen avec assistant IA.",
+    badge: "Projet lauréat — retenu par la Ville",
     tags: [
       "Next.js 16",
       "TypeScript",
@@ -177,7 +179,7 @@ export const FALLBACK_PROJECTS: Project[] = [
       },
       {
         src: "/assets/gallery/feyt_admin_salles.jpeg",
-        alt: "Gestion des salles municipales côté admin",
+        alt: "Annuaire et gestion des associations côté admin",
       },
     ],
   },
@@ -375,7 +377,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     category: "FULL-STACK & SAAS",
     context: "universitaire",
     description:
-      "Plateforme de streaming de films (PrimeFlix) développée en 2 semaines et demie (SAE 203, mars-avril 2024) en suivant une démarche itérative. L'application repose sur un front-end modulaire (composants HTML/CSS/JS), une API serveur en PHP/SQL et un back-office complet permettant de gérer le catalogue, les profils utilisateurs et la mise en avant des films.",
+      "Plateforme de streaming de films (PrimeFlix) développée en 2 semaines et demie (SAE 203) en suivant une démarche itérative. L'application repose sur un front-end modulaire (HTML/CSS/JS), une API serveur en PHP/SQL et un back-office complet permettant de gérer le catalogue, les profils utilisateurs et la mise en avant des films.",
     tags: ["HTML5", "CSS3", "JavaScript", "PHP", "SQL", "Architecture MVC", "SEO"],
     github: "https://github.com/Vivien-Pain/Site_de_Streaming",
     visual: "civic",

@@ -1,9 +1,15 @@
 import { ModelItem, StackedLayer } from '@/components/projects/ModelViewer3D'
 
+export interface FeatureBullet {
+  label: string
+  text: string
+}
+
 export interface FeatureCard {
   number: string
   title: string
   text: string
+  bullets?: FeatureBullet[]
 }
 
 export const PROJECT_STORIES: Record<string, string[]> = {
@@ -12,7 +18,7 @@ export const PROJECT_STORIES: Record<string, string[]> = {
     "C'est mon premier projet solo sans être guidé ni supervisé par des professeurs : j'ai dû tout gérer seul, de la définition des idées et du MVP jusqu'à l'architecture et au développement de bout en bout. J'y ai notamment appris à cloisonner les rôles (un élève ne voit jamais les notes internes des moniteurs ni ne réserve sans crédit d'heures), à structurer une API REST avec JWT et à automatiser les rappels via des tâches cron.",
   ],
   feytasso: [
-    "SAÉ 501 réalisée pour la Ville de Feytiat, qui souhaitait remplacer les échanges par mail et les formulaires papier entre les associations locales et les services municipaux : réservations de salles et de matériel, campagnes annuelles et dossiers de subventions.",
+    "Jusqu'ici, les associations de Feytiat et les agents municipaux géraient tout par mails dispersés et formulaires papier. À chaque rentrée et événement local, le volume de demandes provoquait doublons de créneaux, pièces justificatives égarées et un suivi chronophage pour la mairie. L'enjeu de cette SAÉ 501 était de fiabiliser et centraliser ce quotidien.",
     "C'était mon premier vrai projet en équipe pour de vrais clients, et nous étions trois groupes en compétition : notre projet a été retenu pour être celui de la mairie. Au-delà de la technique (Next.js, Symfony/API Platform, sécurité et déploiement), j'y ai surtout appris à développer ensemble, à organiser la gestion de projet et à mener un produit complet de bout en bout.",
   ],
   saasbat: [
@@ -232,23 +238,44 @@ export const PROJECT_FEATURES: Record<string, FeatureCard[]> = {
   feytasso: [
     {
       number: '01',
-      title: 'Architecture découplée & conteneurisation unique',
-      text: 'Front-end Next.js 16 exporté en statique (TypeScript, Tailwind CSS) et back-end Symfony 8.1 / API Platform servis sur un même domaine par FrankenPHP (Caddy), dans une image Docker multi-stage sans root. Le déploiement continu repose sur GitHub Actions (CI/CD), avec tests E2E Playwright et workers Symfony Messenger.',
+      title: 'Déploiement & infrastructure',
+      text: '',
+      bullets: [
+        { label: 'Même domaine', text: 'Front statique et API servis ensemble derrière un reverse proxy Caddy.' },
+        { label: 'Traitements asynchrones', text: 'Workers Messenger et scheduler dédiés aux e-mails et tâches planifiées.' },
+        { label: 'CI/CD & fiabilité', text: 'Pipeline GitHub Actions avec tests E2E Playwright à chaque mise en ligne.' },
+      ],
     },
     {
       number: '02',
-      title: 'Réservations, inventaire dynamique & PDF certifiés',
-      text: "Catalogue de salles géolocalisées via l'API Adresse avec détection SQL anti-chevauchement, gestion du matériel communal et calcul du stock résiduel par période. Génération côté serveur de bons d'emprunt PDF et de plannings municipaux.",
+      title: 'Réservations & inventaire',
+      text: '',
+      bullets: [
+        { label: 'Salles géolocalisées', text: "API Adresse et détection SQL anti-chevauchement." },
+        { label: 'Stock dynamique', text: 'Calcul du matériel communal disponible par période.' },
+        { label: 'Documents certifiés', text: "Génération serveur de bons d'emprunt PDF et plannings." },
+      ],
     },
     {
       number: '03',
-      title: 'Campagnes annuelles, subventions & coffre-fort numérique',
-      text: "Dépôt de vœux de créneaux et instruction de dossiers de subventions avec brouillons persistants, contrôle de l'équilibre budgétaire et piste d'audit des décisions. Le coffre-fort numérique (VaultDocument) permet de réutiliser statuts, RIB et assurances.",
+      title: 'Campagnes, subventions & coffre-fort',
+      text: '',
+      bullets: [
+        { label: 'Vœux annuels', text: 'Dépôt et instruction centralisés des créneaux récurrents.' },
+        { label: 'Dossiers de subventions', text: "Brouillons persistants, équilibre budgétaire et piste d'audit." },
+        { label: 'Coffre-fort numérique', text: 'Réutilisation des statuts, RIB et assurances (VaultDocument).' },
+      ],
     },
     {
       number: '04',
-      title: 'Sécurité avancée, portail citoyen & Chatbot IA (RAG)',
-      text: 'Authentification par cookies HttpOnly JWT et protection X-CSRF-Token, habilitations fines par Voters Symfony (ModuleVoter, VaultDocumentVoter) et scan antivirus des uploads privés. Annuaire et agenda publics modérés, avec assistant conversationnel Groq LLM guidé par la FAQ et le contexte du compte.',
+      title: 'Sécurité, portail citoyen & IA',
+      text: '',
+      bullets: [
+        { label: 'Auth & protection', text: 'Cookies HttpOnly JWT, X-CSRF-Token et Voters Symfony.' },
+        { label: 'Uploads sécurisés', text: 'Scan antivirus des justificatifs privés.' },
+        { label: 'Portail public', text: 'Annuaire et agenda modérés ouverts aux habitants.' },
+        { label: 'Assistant IA (RAG)', text: 'Chatbot Groq LLM guidé par la FAQ et le contexte du compte.' },
+      ],
     },
   ],
   gestionabsence: [

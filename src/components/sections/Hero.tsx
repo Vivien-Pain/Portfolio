@@ -1,4 +1,5 @@
 import { ArrowIcon, LinkButton } from '@/components/ui/Icons'
+import { HeroItem } from '@/components/ui/MotionPrimitives'
 
 export function Hero() {
   return (
@@ -6,32 +7,42 @@ export function Hero() {
       <section className="hero section-wrap" id="accueil">
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">
-              Portfolio · 2027 <span>Orléans, France</span>
-            </p>
-            <h1>Vivien Pain</h1>
-            <h2>Développeur Full-Stack</h2>
-            <p className="hero-description">
-              Je développe des applications web complètes, de la base de données à l’interface, avec
-              une attention particulière portée à leur utilité et à la qualité du résultat.
-            </p>
-            <div className="hero-actions">
-              <LinkButton href="#projets" variant="primary">
-                Explorer les projets <ArrowIcon direction="down" />
-              </LinkButton>
-              <LinkButton href="#contact" variant="ghost">
-                Me contacter <ArrowIcon direction="diagonal" />
-              </LinkButton>
-            </div>
+            <HeroItem delay={0}>
+              <p className="eyebrow">
+                Portfolio · 2027 <span>Orléans, France</span>
+              </p>
+            </HeroItem>
+            <HeroItem delay={0.08}>
+              <h1>Vivien Pain</h1>
+            </HeroItem>
+            <HeroItem delay={0.14}>
+              <h2>Développeur Full-Stack</h2>
+            </HeroItem>
+            <HeroItem delay={0.2}>
+              <p className="hero-description">
+                Je développe des applications web complètes, de la base de données à l’interface, avec
+                une attention particulière portée à leur utilité et à la qualité du résultat.
+              </p>
+            </HeroItem>
+            <HeroItem delay={0.26}>
+              <div className="hero-actions">
+                <LinkButton href="#projets" variant="primary">
+                  Explorer les projets <ArrowIcon direction="down" />
+                </LinkButton>
+                <LinkButton href="#contact" variant="ghost">
+                  Me contacter <ArrowIcon direction="diagonal" />
+                </LinkButton>
+              </div>
+            </HeroItem>
           </div>
-          <div className="hero-portrait">
+          <HeroItem className="hero-portrait" delay={0.18} y={20}>
             <img alt="Portrait de Vivien Pain" src="/assets/vivien-pain-portrait.jpg" />
-          </div>
+          </HeroItem>
         </div>
-        <div className="hero-scroll">
+        <HeroItem className="hero-scroll" delay={0.35} y={8}>
           <span>Défiler pour explorer</span>
           <ArrowIcon direction="down" />
-        </div>
+        </HeroItem>
       </section>
 
       <div className="manifesto-strip" aria-label="Technologies et domaines d’expertise">

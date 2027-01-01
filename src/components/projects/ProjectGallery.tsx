@@ -65,10 +65,8 @@ export function ProjectGallery({
   return (
     <section className="case-section">
       <div className="case-section-title">
-        <div>
-          <p className="eyebrow">{sectionNumber} · Galerie</p>
-          <h2 style={{ textWrap: 'nowrap' }}>Captures du projet.</h2>
-        </div>
+        <p className="eyebrow">{sectionNumber} · Galerie</p>
+        <h2 className="text-3xl md:text-4xl">Captures du projet.</h2>
       </div>
 
       <div className={`grid gap-4 items-stretch ${getGridClass()}`}>

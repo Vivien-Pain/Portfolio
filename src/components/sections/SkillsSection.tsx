@@ -1,10 +1,12 @@
+import { motion } from 'motion/react'
 import { skillGroups } from '@/data/skills'
 import { SkillIcon, TechMark } from '@/components/ui/Icons'
+import { DEFAULT_VIEWPORT, EASE_OUT, Reveal } from '@/components/ui/MotionPrimitives'
 
 export function SkillsSection() {
   return (
     <section className="skills section-wrap" id="competences">
-      <div className="section-heading">
+      <Reveal className="section-heading">
         <div>
           <p className="eyebrow">02 · Expertise</p>
           <h2>
@@ -14,10 +16,17 @@ export function SkillsSection() {
           </h2>
         </div>
         <p>Les outils et méthodes que j’utilise aujourd’hui dans mes projets.</p>
-      </div>
+      </Reveal>
       <div className="skills-atlas">
         {skillGroups.map((group, index) => (
-          <article className={`skills-atlas-card skills-atlas-card--${index + 1}`} key={group.title}>
+          <motion.article
+            className={`skills-atlas-card skills-atlas-card--${index + 1}`}
+            initial={{ opacity: 0, y: 18 }}
+            key={group.title}
+            transition={{ duration: 0.45, delay: index * 0.06, ease: EASE_OUT }}
+            viewport={DEFAULT_VIEWPORT}
+            whileInView={{ opacity: 1, y: 0 }}
+          >
             <div className="skills-atlas-head">
               <span>{group.number}</span>
               <span className="skills-atlas-icon">
@@ -54,7 +63,7 @@ export function SkillsSection() {
               ))}
             </div>
             <span className="skills-atlas-watermark">{group.number}</span>
-          </article>
+          </motion.article>
         ))}
       </div>
     </section>

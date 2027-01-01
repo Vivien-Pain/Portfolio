@@ -113,9 +113,9 @@ export default function ProjectDetail() {
   const viewerSectionNumber = has3DViewer ? nextSectionNumber() : ""
   const featuresSectionNumber =
     featureCards || project.markdownDetails ? nextSectionNumber() : ""
-  const learningsSectionNumber = learningsText ? nextSectionNumber() : ""
   const gallerySectionNumber =
     project.gallery && project.gallery.length > 0 ? nextSectionNumber() : ""
+  const learningsSectionNumber = learningsText ? nextSectionNumber() : ""
 
   return (
     <div className="case-page">
@@ -140,66 +140,21 @@ export default function ProjectDetail() {
 
       <main>
         <section className="case-hero project-detail-hero">
-          <div className="case-title-grid project-detail-title-grid">
-            <div>
-              <p className="eyebrow" style={{ marginBottom: ".5rem" }}>
-                {project.category}
-              </p>
+          <div className="project-hero-layout">
+            <div className="project-hero-main">
+              <p className="eyebrow project-hero-eyebrow">{project.category}</p>
               <div className="project-detail-heading">
                 <h1>{project.displayName}</h1>
-                {project.role && (
-                  <span className="project-detail-subtitle">{project.role}</span>
+                {project.badge && (
+                  <span className="project-laureate-badge">{project.badge}</span>
                 )}
               </div>
-            </div>
-            <div
-              aria-label="Informations clés du projet"
-              className="case-facts project-facts"
-            >
-              <div>
-                <span>Type</span>
-                <strong>
-                  {project.context === "personnel"
-                    ? "Personnel"
-                    : project.context === "stage"
-                      ? "Stage"
-                      : "Universitaire"}
-                </strong>
-              </div>
-              {project.roleShort && (
-                <div>
-                  <span>Rôle</span>
-                  <strong>{project.roleShort}</strong>
-                </div>
+              {project.role && (
+                <p className="project-detail-subtitle">{project.role}</p>
               )}
-              {project.year && (
-                <div>
-                  <span>Période</span>
-                  <strong>{project.year}</strong>
-                </div>
-              )}
-              {project.team && (
-                <div>
-                  <span>Équipe</span>
-                  <strong>{project.team}</strong>
-                </div>
-              )}
-              {project.status && (
-                <div>
-                  <span>Statut</span>
-                  <strong>{project.status}</strong>
-                </div>
-              )}
-            </div>
-            <div className="project-detail-hero-info">
-              <p className="case-lead">{project.description}</p>
-              <div className="tags" style={{ marginTop: "1rem" }}>
-                {project.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
+              <p className="case-lead project-detail-lead">{project.description}</p>
               {(project.github || project.demoUrl || project.homepage || project.figmaUrl) && (
-                <div className="modal-actions" style={{ marginTop: "1.15rem" }}>
+                <div className="project-hero-actions">
                   {project.github && (
                     <a
                       className="button button--primary"
@@ -232,7 +187,102 @@ export default function ProjectDetail() {
                   )}
                 </div>
               )}
+              {project.tags.length > 0 && (
+                <div className="project-hero-stack">
+                  <span className="project-hero-stack-label">Stack technique</span>
+                  <div className="project-hero-tags">
+                    {project.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
+
+            <aside
+              aria-label="Fiche projet"
+              className="project-facts-card"
+            >
+              <p className="project-facts-card-title">Fiche projet</p>
+              <dl className="project-facts-list">
+                <div className="project-facts-row">
+                  <dt>
+                    <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 24 24" width="16">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                    Type
+                  </dt>
+                  <dd>
+                    {project.context === "personnel"
+                      ? "Personnel"
+                      : project.context === "stage"
+                        ? "Stage"
+                        : "Universitaire"}
+                  </dd>
+                </div>
+                {project.roleShort && (
+                  <div className="project-facts-row">
+                    <dt>
+                      <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 24 24" width="16">
+                        <rect height="14" rx="2" width="20" x="2" y="7" />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                      </svg>
+                      Rôle
+                    </dt>
+                    <dd>{project.roleShort}</dd>
+                  </div>
+                )}
+                {project.year && (
+                  <div className="project-facts-row">
+                    <dt>
+                      <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 24 24" width="16">
+                        <rect height="18" rx="2" width="18" x="3" y="4" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                      </svg>
+                      Période
+                    </dt>
+                    <dd>{project.year}</dd>
+                  </div>
+                )}
+                {project.team && (
+                  <div className="project-facts-row">
+                    <dt>
+                      <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 24 24" width="16">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                      </svg>
+                      Équipe
+                    </dt>
+                    <dd>{project.team}</dd>
+                  </div>
+                )}
+                {project.status && (
+                  <div className="project-facts-row">
+                    <dt>
+                      <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 24 24" width="16">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                        <line x1="4" x2="4" y1="22" y2="15" />
+                      </svg>
+                      Statut
+                    </dt>
+                    <dd>
+                      <span
+                        className={`project-status-pill${
+                          project.status.toLowerCase().includes("en cours")
+                            ? " project-status-pill--wip"
+                            : ""
+                        }`}
+                      >
+                        <i aria-hidden="true" />
+                        {project.status}
+                      </span>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </aside>
           </div>
         </section>
 
@@ -276,7 +326,7 @@ export default function ProjectDetail() {
           <section className="case-section">
             <div className="case-section-title">
               <p className="eyebrow">{videoSectionNumber} · Démonstration vidéo</p>
-              <h2>Aperçu en vidéo.</h2>
+              <h2 className="text-3xl md:text-4xl">Aperçu en vidéo.</h2>
             </div>
             {hasProjectVideos ? (
               <div className="model-viewer-block">
@@ -388,45 +438,157 @@ export default function ProjectDetail() {
               <p className="eyebrow">
                 {featuresSectionNumber} · Détails techniques
               </p>
-              <h2>Architecture & fonctionnalités.</h2>
+              <h2 className="text-3xl md:text-4xl">Architecture &amp; fonctionnalités.</h2>
             </div>
 
             {featureCards ? (
-              <div className="case-feature-grid">
-                {featureCards.map((feature) => (
-                  <article className="case-feature" key={feature.number}>
-                    <span>{feature.number}</span>
-                    <h3>{feature.title}</h3>
-                    <p>{feature.text}</p>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="modal-markdown project-detail-markdown">
-                {project.markdownDetails?.replace(/\*\*/g, "")}
-              </div>
-            )}
+              project.architectureImage ? (
+                <div className="case-arch-layout">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {featureCards.map((feature) => (
+                      <article className="case-feature" key={feature.number}>
+                        <span>{feature.number}</span>
+                        <h3>{feature.title}</h3>
+                        {feature.bullets && feature.bullets.length > 0 ? (
+                          <ul className="case-feature-bullets">
+                            {feature.bullets.map((bullet) => (
+                              <li key={bullet.label}>
+                                <strong>{bullet.label} :</strong> {bullet.text}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p>{feature.text}</p>
+                        )}
+                      </article>
+                    ))}
+                  </div>
 
-            {project.architectureImage && (
-              <figure className="case-schema">
-                <img
-                  alt={`Schéma d'architecture de ${project.displayName}`}
-                  className="cursor-zoom-in"
-                  loading="lazy"
-                  onClick={() =>
-                    setLightboxImage({
-                      src: project.architectureImage!,
-                      alt: `Schéma d'architecture de ${project.displayName}`,
-                    })
-                  }
-                  src={project.architectureImage}
-                />
-                <figcaption>
-                  Schéma d&apos;architecture — cliquer pour agrandir.
-                </figcaption>
-              </figure>
+                  <figure className="case-schema project-video-frame case-schema--side">
+                    <div className="project-video-chrome">
+                      <div aria-hidden="true" className="project-video-dots">
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                      <span className="project-video-title">
+                        {project.id === "feytasso"
+                          ? "Schéma d'infrastructure · Docker & FrankenPHP"
+                          : `Schéma d'architecture — ${project.displayName}`}
+                      </span>
+                      <span className="project-video-badge">Schéma</span>
+                    </div>
+                    <div className="case-schema-body">
+                      <img
+                        alt={`Schéma d'architecture de ${project.displayName}`}
+                        className="cursor-zoom-in"
+                        loading="lazy"
+                        onClick={() =>
+                          setLightboxImage({
+                            src: project.architectureImage!,
+                            alt: `Schéma d'architecture de ${project.displayName}`,
+                          })
+                        }
+                        src={project.architectureImage}
+                      />
+                    </div>
+                    <figcaption>
+                      <button
+                        className="case-schema-zoom"
+                        onClick={() =>
+                          setLightboxImage({
+                            src: project.architectureImage!,
+                            alt: `Schéma d'architecture de ${project.displayName}`,
+                          })
+                        }
+                        type="button"
+                      >
+                        Cliquer pour agrandir
+                      </button>
+                    </figcaption>
+                  </figure>
+                </div>
+              ) : (
+                <div className="case-feature-grid">
+                  {featureCards.map((feature) => (
+                    <article className="case-feature" key={feature.number}>
+                      <span>{feature.number}</span>
+                      <h3>{feature.title}</h3>
+                      {feature.bullets && feature.bullets.length > 0 ? (
+                        <ul className="case-feature-bullets">
+                          {feature.bullets.map((bullet) => (
+                            <li key={bullet.label}>
+                              <strong>{bullet.label} :</strong> {bullet.text}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>{feature.text}</p>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              )
+            ) : (
+              <>
+                <div className="modal-markdown project-detail-markdown">
+                  {project.markdownDetails?.replace(/\*\*/g, "")}
+                </div>
+                {project.architectureImage && (
+                  <figure className="case-schema project-video-frame max-w-5xl mx-auto">
+                    <div className="project-video-chrome">
+                      <div aria-hidden="true" className="project-video-dots">
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                      <span className="project-video-title">
+                        {`Schéma d'architecture — ${project.displayName}`}
+                      </span>
+                      <span className="project-video-badge">Schéma</span>
+                    </div>
+                    <div className="case-schema-body">
+                      <img
+                        alt={`Schéma d'architecture de ${project.displayName}`}
+                        className="cursor-zoom-in"
+                        loading="lazy"
+                        onClick={() =>
+                          setLightboxImage({
+                            src: project.architectureImage!,
+                            alt: `Schéma d'architecture de ${project.displayName}`,
+                          })
+                        }
+                        src={project.architectureImage}
+                      />
+                    </div>
+                    <figcaption>
+                      <button
+                        className="case-schema-zoom"
+                        onClick={() =>
+                          setLightboxImage({
+                            src: project.architectureImage!,
+                            alt: `Schéma d'architecture de ${project.displayName}`,
+                          })
+                        }
+                        type="button"
+                      >
+                        Cliquer pour agrandir
+                      </button>
+                    </figcaption>
+                  </figure>
+                )}
+              </>
             )}
           </section>
+        )}
+
+        {project.gallery && project.gallery.length > 0 && (
+          <ProjectGallery
+            images={project.gallery}
+            onSelectImage={setLightboxImage}
+            projectId={project.id}
+            sectionNumber={gallerySectionNumber}
+          />
         )}
 
         {learningsText && (
@@ -439,15 +601,6 @@ export default function ProjectDetail() {
               <p className="case-editorial-text">{learningsText}</p>
             </div>
           </section>
-        )}
-
-        {project.gallery && project.gallery.length > 0 && (
-          <ProjectGallery
-            images={project.gallery}
-            onSelectImage={setLightboxImage}
-            projectId={project.id}
-            sectionNumber={gallerySectionNumber}
-          />
         )}
       </main>
 
