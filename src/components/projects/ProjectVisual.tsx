@@ -13,7 +13,7 @@ export function ProjectVisual({
   if (coverImage) {
     return (
       <div className="mockup mockup--cover">
-        <img alt={alt} src={coverImage} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+        <img alt={alt} src={coverImage} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </div>
     )
   }
