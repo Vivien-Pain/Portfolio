@@ -36,7 +36,7 @@ export function Hero() {
             </HeroItem>
           </div>
           <HeroItem className="hero-portrait" delay={0.18} y={20}>
-            <img alt="Portrait de Vivien Pain" src="/assets/vivien-pain-portrait.jpg" />
+            <img alt="Portrait de Vivien Pain" src="/assets/vivien-pain-portrait.jpeg" />
           </HeroItem>
         </div>
         <HeroItem className="hero-scroll" delay={0.35} y={8}>
