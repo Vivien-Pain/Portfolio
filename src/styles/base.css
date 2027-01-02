@@ -384,6 +384,13 @@
   white-space: nowrap;
 }
 
+@media (max-width: 768px) {
+  .hero-copy h2 {
+    font-size: clamp(1.6rem, 6.5vw, 2.2rem);
+    white-space: normal;
+  }
+}
+
 .hero-copy .hero-description {
   color: var(--muted);
   font-size: 1rem;
