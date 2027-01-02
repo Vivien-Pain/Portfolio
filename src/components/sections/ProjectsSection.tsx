@@ -118,6 +118,10 @@ export function ProjectsSection() {
       </div>
 
       {/* VUE 1 : Grille compacte 3 colonnes */}
+      <motion.div
+        layout
+        transition={{ duration: 0.32, ease: EASE_OUT }}
+      >
       <AnimatePresence mode="wait">
         {viewMode === 'grid' ? (
           <motion.div
@@ -126,8 +130,10 @@ export function ProjectsSection() {
             exit={{ opacity: 0, y: -8 }}
             initial={{ opacity: 0, y: 12 }}
             key={`grid-${activeFilter}`}
-            transition={{ duration: 0.28, ease: EASE_OUT }}
+            layout
+            transition={{ duration: 0.3, ease: EASE_OUT }}
           >
+            <AnimatePresence initial={false} mode="popLayout">
             {visibleProjects.map((project, index) => {
               const visibleTags = project.tags.slice(0, 3)
               const extraCount = project.tags.length - 3
@@ -136,8 +142,10 @@ export function ProjectsSection() {
                 <motion.article
                   animate={{ opacity: 1, y: 0 }}
                   className="pcard"
+                  exit={{ opacity: 0, y: -10, scale: 0.98 }}
                   initial={{ opacity: 0, y: 14 }}
                   key={project.id}
+                  layout
                   onClick={() => handleCardClick(project)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -148,8 +156,8 @@ export function ProjectsSection() {
                   role="button"
                   tabIndex={0}
                   transition={{
-                    duration: 0.35,
-                    delay: Math.min(index * 0.045, 0.25),
+                    duration: 0.32,
+                    delay: Math.min(index * 0.035, 0.2),
                     ease: EASE_OUT,
                   }}
                 >
@@ -202,6 +210,7 @@ export function ProjectsSection() {
                 </motion.article>
               )
             })}
+            </AnimatePresence>
           </motion.div>
         ) : (
           /* VUE 2 : Liste index éditoriale */
@@ -211,14 +220,18 @@ export function ProjectsSection() {
             exit={{ opacity: 0, y: -8 }}
             initial={{ opacity: 0, y: 12 }}
             key={`list-${activeFilter}`}
-            transition={{ duration: 0.28, ease: EASE_OUT }}
+            layout
+            transition={{ duration: 0.3, ease: EASE_OUT }}
           >
+            <AnimatePresence initial={false} mode="popLayout">
             {visibleProjects.map((project, index) => (
               <motion.article
                 animate={{ opacity: 1, y: 0 }}
                 className="prow"
+                exit={{ opacity: 0, y: -8 }}
                 initial={{ opacity: 0, y: 10 }}
                 key={project.id}
+                layout
                 onClick={() => handleCardClick(project)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -279,9 +292,11 @@ export function ProjectsSection() {
               </div>
               </motion.article>
             ))}
+            </AnimatePresence>
           </motion.div>
         )}
       </AnimatePresence>
+      </motion.div>
 
       {/* Bouton Voir plus / Réduire */}
       {activeFilter === 'TOUS' && filteredProjects.length > INITIAL_VISIBLE_COUNT && (

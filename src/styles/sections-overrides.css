@@ -583,23 +583,64 @@
 
 .model-viewer-canvas {
   height: 100%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
   width: 100%;
+}
+
+.model-viewer-canvas.is-loaded {
+  opacity: 1;
 }
 
 .model-viewer-overlay {
   align-items: center;
-  background: rgba(245, 239, 232, .9);
+  background: rgba(245, 239, 232, .94);
   color: #5a1826;
   display: flex;
   flex-direction: column;
   font-family: var(--mono);
   font-size: .78rem;
-  gap: .4rem;
+  gap: .75rem;
   inset: 0;
   justify-content: center;
   padding: 1.5rem;
   position: absolute;
   text-align: center;
+}
+
+.model-viewer-overlay--loading {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+}
+
+.model-viewer-overlay--loading.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.model-viewer-spinner {
+  animation: modelViewerSpin 0.85s linear infinite;
+  border: 2.5px solid rgba(109, 21, 39, 0.16);
+  border-radius: 50%;
+  border-top-color: #6d1527;
+  display: block;
+  height: 2.25rem;
+  width: 2.25rem;
+}
+
+.model-viewer-loading-text {
+  color: #5a1826;
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .04em;
+}
+
+@keyframes modelViewerSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .model-viewer-overlay code {
@@ -1137,9 +1178,10 @@
 
 .pcard__cat {
   font-size: 0.65rem;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #888;
+  color: #5e5752;
 }
 
 .pcard__title {
@@ -1153,7 +1195,7 @@
   margin: 0 0 1rem;
   font-size: 0.85rem;
   line-height: 1.45;
-  color: #666;
+  color: #524c47;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1178,14 +1220,17 @@
 
 .pcard__tags span {
   font-size: 0.68rem;
+  font-weight: 500;
   padding: 0.2rem 0.45rem;
   border-radius: 6px;
-  background: #f5f2ee;
-  color: #444;
+  background: #f0ebe4;
+  color: #332f2c;
 }
 
 .pcard__more {
-  color: #888 !important;
+  background: #e9e1d8 !important;
+  color: #4f4640 !important;
+  font-weight: 600 !important;
 }
 
 .pcard__actions,
@@ -1271,7 +1316,7 @@
 .prow__main p {
   margin: 0;
   font-size: 0.83rem;
-  color: #666;
+  color: #524c47;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1285,10 +1330,11 @@
 
 .prow__tags span {
   font-size: 0.68rem;
+  font-weight: 500;
   padding: 0.2rem 0.5rem;
   border-radius: 6px;
-  background: #f5f2ee;
-  color: #444;
+  background: #f0ebe4;
+  color: #332f2c;
 }
 
 .prow__thumb {

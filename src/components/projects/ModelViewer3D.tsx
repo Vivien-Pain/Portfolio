@@ -548,15 +548,19 @@ export function ModelViewer3D({
           aria-label={`Aperçu 3D interactif — ${
             activeModel ? activeModel.label : title
           }`}
-          className="model-viewer-canvas"
+          className={`model-viewer-canvas ${state === "loaded" ? "is-loaded" : ""}`}
           ref={containerRef}
         />
 
-        {state === "loading" && (
-          <div className="model-viewer-overlay">
-            <span>Chargement du modèle 3D…</span>
-          </div>
-        )}
+        <div
+          aria-hidden={state !== "loading"}
+          className={`model-viewer-overlay model-viewer-overlay--loading ${
+            state === "loading" ? "is-visible" : ""
+          }`}
+        >
+          <span className="model-viewer-spinner" aria-hidden="true" />
+          <span className="model-viewer-loading-text">Chargement du modèle 3D…</span>
+        </div>
 
         {state === "missing" && (
           <div className="model-viewer-overlay model-viewer-overlay--missing">

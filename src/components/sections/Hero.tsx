@@ -16,12 +16,13 @@ export function Hero() {
               <h1>Vivien Pain</h1>
             </HeroItem>
             <HeroItem delay={0.14}>
-              <h2>Développeur Full-Stack</h2>
+              <h2>Développeur Full-Stack & Data</h2>
             </HeroItem>
             <HeroItem delay={0.2}>
               <p className="hero-description">
-                Je développe des applications web complètes, de la base de données à l’interface, avec
-                une attention particulière portée à leur utilité et à la qualité du résultat.
+                Je conçois des applications web complètes et j'exploite la donnée pour la rendre
+                lisible et actionnable, avec une attention particulière portée à leur utilité et à
+                la qualité du résultat.
               </p>
             </HeroItem>
             <HeroItem delay={0.26}>
