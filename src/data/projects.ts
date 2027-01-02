@@ -1,4 +1,9 @@
-export type ProjectCategory = "FULL-STACK & SAAS" | "3D & INTERACTION" | "UI & WEB"
+export type ProjectCategory =
+  | "FULL-STACK & SAAS"
+  | "DATA & ANALYTICS"
+  | "API & BACKEND"
+  | "3D & INTERACTION"
+  | "UI & WEB"
 export type ProjectContext = "personnel" | "universitaire" | "stage"
 export type ProjectVisualType = "dashboard" | "realtime" | "commerce" | "tree" | "aurado" | "map" | "unity" | "attendance" | "saasbat" | "civic" | "burger" | "css"
 
@@ -241,7 +246,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     context: "universitaire",
     description:
       "Application web de gestion des présences, absences et retards destinée aux enseignants et à l'administration d'un IUT (BUT MMI). Elle permet de faire l'appel rapidement par séance, d'enregistrer un remplacement de collègue et de suivre les statistiques d'absences par semestre.",
-    tags: ["PHP", "SQL", "JavaScript", "HTML5", "CSS3"],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Mysql", 'Nodemailer'],
     github: "https://github.com/Vivien-Pain/Gestion-Absence",
     route: "/projets/gestion-absence",
     visual: "attendance",
@@ -500,7 +505,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     index: "11",
     title: "Map_lycée",
     displayName: "Map_lycée",
-    category: "3D & INTERACTION",
+    category: "DATA & ANALYTICS",
     context: "universitaire",
     description:
       "Carte interactive réalisée dans le cadre de la SAE 301 permettant de visualiser et d'analyser la provenance des candidats (néo-bacheliers et post-bac) au BUT MMI de l'IUT du Limousin. Intègre le regroupement dynamique des marqueurs (clustering) et un graphique des candidatures par département.",
@@ -630,7 +635,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     index: "14",
     title: "Jok'Race — TotalEnergies (24 Heures du Mans)",
     displayName: "TotalEnergies — 24h du Mans",
-    category: "FULL-STACK & SAAS",
+    category: "API & BACKEND",
     context: "stage",
     role: "Animation interactive",
     roleShort: "Dev logiciel & matériel",

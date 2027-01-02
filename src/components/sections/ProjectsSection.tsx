@@ -15,7 +15,14 @@ import { ProjectVisual } from '@/components/projects/ProjectVisual'
 type FilterOption = 'TOUS' | ProjectCategory
 type ViewMode = 'grid' | 'list'
 
-const FILTERS: FilterOption[] = ['TOUS', 'FULL-STACK & SAAS', '3D & INTERACTION', 'UI & WEB']
+const FILTERS: FilterOption[] = [
+  'TOUS',
+  'FULL-STACK & SAAS',
+  'DATA & ANALYTICS',
+  'API & BACKEND',
+  '3D & INTERACTION',
+  'UI & WEB',
+]
 const INITIAL_VISIBLE_COUNT = 6
 
 export function ProjectsSection() {
